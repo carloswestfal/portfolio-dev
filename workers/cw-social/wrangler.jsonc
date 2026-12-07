@@ -1,0 +1,16 @@
+{
+  "name": "cw-social",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-10",
+  // Roda a cada 15 minutos: renova o token quando precisa e publica os posts aprovados que já chegaram no horário.
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "kv_namespaces": [
+    // Preencha o id depois de criar o namespace (veja o README).
+    { "binding": "SOCIAL", "id": "PREENCHER_COM_ID_DO_KV" }
+  ],
+  "vars": {
+    "GRAPH_VERSION": "v24.0"
+  },
+  "observability": { "enabled": true }
+  // Segredos (não ficam no código): IG_ACCESS_TOKEN e ADMIN_TOKEN, via "wrangler secret put".
+}
