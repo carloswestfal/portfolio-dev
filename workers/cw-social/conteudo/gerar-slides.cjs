@@ -58,6 +58,8 @@ p.lead strong { color: #e6edf3; font-weight: 700; }
 .label.old { color: #f85149; background: rgba(248,81,73,.12); } .label.new { color: #3fb950; background: rgba(63,185,80,.12); }
 .cta { display: inline-flex; align-self: flex-start; align-items: center; gap: 18px; padding: 26px 42px; border-radius: 18px;
   background: #238636; color: #fff; font: 700 40px Inter, sans-serif; }
+.swatch { display: flex; align-items: center; gap: 28px; font: 700 44px "JetBrains Mono", monospace; color: #e6edf3; }
+.swatch i { width: 140px; height: 140px; border-radius: 28px; background: #663399; box-shadow: 0 20px 60px rgba(102,51,153,.5); }
 .code-name { font: 700 46px "JetBrains Mono", monospace; color: #7ee0ff; word-break: break-all; }
 .note { font: 500 30px/1.5 "JetBrains Mono", monospace; color: #8d98a5; }
 `;
@@ -73,48 +75,55 @@ const frame = (post, i, n, body, { last = false } = {}) => `<!doctype html><html
 const term = (title, lines) => `<div class="term"><div class="term-bar"><span class="dots"><i></i><i></i><i></i></span>${title}</div><pre>${lines}</pre></div>`;
 
 const posts = {
-  '01-apresentacao': [
-    `<div class="kicker">$ whoami</div>
-     <h1>Carlos<br>Westfal<span class="accent">.</span></h1>
-     <p class="lead">Desenvolvedor <strong>back-end</strong> e suporte técnico.<br>Código, dados e problemas reais.</p>
-     ${term('carlos@portfolio: ~', `<span class="p">$</span> git status\nOn branch <span class="green">main</span> — aberto a projetos\n<span class="p">$</span> <span class="cursor"></span>`)}`,
-    `<div class="kicker">// o que eu faço</div>
-     <h2>Investigo problemas<br>e <span class="accent">construo soluções</span>.</h2>
-     <div class="list">
-       <div><b>01</b><span>Suporte técnico: encontrar a causa, não só o sintoma</span></div>
-       <div><b>02</b><span>Back-end com PHP e PostgreSQL</span></div>
-       <div><b>03</b><span>Páginas web rápidas, acessíveis e responsivas</span></div>
-     </div>`,
-    `<div class="kicker">$ cat stack.json</div>
-     <div class="small">${term('stack.json', `{\n  <span class="k">"backend"</span>: [<span class="s">"PHP"</span>, <span class="s">"PostgreSQL"</span>, <span class="s">"SQL"</span>],\n  <span class="k">"web"</span>: [<span class="s">"HTML"</span>, <span class="s">"CSS"</span>, <span class="s">"JS"</span>],\n  <span class="k">"tools"</span>: [<span class="s">"Git"</span>, <span class="s">"Linux"</span>, <span class="s">"Cloudflare"</span>]\n}`)}</div>
-     <p class="lead">Simples, testado e <strong>no ar</strong>.</p>`,
-    `<div class="kicker">// o que você vai ver aqui</div>
-     <h2>Bastidores, dicas<br>e <span class="accent">projetos reais</span>.</h2>
-     <div class="tags"><span>back-end</span><span>web</span><span>segurança</span><span>suporte</span><span>bastidores</span></div>`,
+  '01-curiosidade-primeiro-bug': [
+    `<div class="kicker">// curiosidade dev</div>
+     <h1>O primeiro <span class="accent">bug</span><br>era um inseto<br>de verdade.</h1>
+     <p class="lead">Literalmente.</p>`,
+    `<div class="kicker">// 9 de setembro de 1947</div>
+     ${term('logbook — Harvard Mark II', `<span class="y">15:45</span>  Relay #70, Panel F\n       (moth) in relay.\n\n<span class="m">First actual case of\nbug being found.</span>`)}
+     <p class="lead">A equipe do computador <strong>Harvard Mark II</strong> achou uma <strong>mariposa presa num relé</strong> da máquina.</p>`,
+    `<h2>Colaram a mariposa<br>no <span class="accent">caderno</span>.</h2>
+     <p class="lead">A página com o inseto e a anotação está hoje no <strong>Museu Nacional de História Americana</strong> (Smithsonian), nos EUA.</p>`,
+    `<div class="kicker">// plot twist</div>
+     <h2>Mas a palavra<br><span class="green">já existia</span>.</h2>
+     <p class="lead">Engenheiros chamavam defeitos de "bug" desde o século XIX — Thomas Edison já usava o termo. A graça da anotação era essa: <strong>um bug de verdade</strong>.</p>
+     <div class="tags"><span>#curiosidadedev</span></div>`
+  ],
+  '02-dica-landing-pages': [
+    `<div class="kicker">// pequenos negócios</div>
+     <h1>O que uma<br><span class="accent">landing page</span><br>precisa ter.</h1>
+     <p class="lead">Não precisa ser complicada.<br>Precisa ser <strong>clara</strong>.</p>`,
+    `<div class="num">01</div><h2>Em 5 segundos:<br><span class="accent">o que você faz</span><br>e para quem.</h2>
+     <p class="lead">Se a pessoa precisa rolar para entender, você já perdeu ela.</p>`,
+    `<div class="num">02</div><h2>Um botão<br><span class="green">principal</span>.</h2>
+     <p class="lead">WhatsApp, orçamento ou agendar. Um caminho claro, não cinco.</p>`,
+    `<div class="num">03</div><h2>Prova<br><span class="accent">de verdade</span>.</h2>
+     <p class="lead">Fotos reais, depoimentos de clientes e endereço. Confiança vende.</p>`,
+    `<div class="num">04</div><h2>Rápida<br><span class="accent">no celular</span>.</h2>
+     <p class="lead">A maior parte dos acessos vem do celular. Cada segundo de espera custa clientes.</p>`,
     `<div class="kicker">$ git status</div>
-     <h2>Aberto a<br><span class="green">novos projetos</span>.</h2>
-     <p class="lead">Landing pages e projetos web<br>para pequenos negócios.</p>
+     <h2>Precisa de uma<br><span class="green">landing page</span>?</h2>
+     <p class="lead">Estou aberto a projetos.<br>Chama no direct ou pelo link da bio.</p>
      <span class="cta">carloswestfal.dev ↗</span>`
   ],
-  '02-bastidores-portfolio': [
-    `<div class="kicker">// bastidores</div>
-     <h1>Transformei meu<br>portfólio num<br><span class="accent">repositório</span>.</h1>
-     <p class="lead">Se eu sou dev, o site tinha que<br>parecer um projeto no GitHub.</p>`,
-    `<span class="label old">− antes</span>
-     <div class="shot"><div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">carloswestfal.dev</span></div><img src="${img('antes.png')}"></div>
-     <p class="note">landing page tradicional: bonita,<br>mas parecida com qualquer outra.</p>`,
-    `<span class="label new">+ depois</span>
-     <div class="shot"><div class="term-bar"><span class="dots"><i></i><i></i><i></i></span><span class="url">carloswestfal.dev</span></div><img src="${img('depois.png')}"></div>
-     <p class="note">README, lista de arquivos, abas<br>e stack em JSON.</p>`,
-    `<div class="kicker">// detalhe favorito</div>
-     <h2>O último commit<br>aparece <span class="green">em tempo real</span>.</h2>
-     ${term('fetch()', `<span class="p">GET</span> api.github.com/repos/\n    carloswestfal/portfolio-dev/commits\n<span class="m">// mostra mensagem, hash e data</span>`)}`,
-    `<div class="kicker">// por baixo do capô</div>
-     <h2>Sem framework.</h2>
-     <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Cloudflare</span></div>
-     <p class="lead">Deploy automático a cada push.<br><strong>Abre o link na bio e me diz o que achou.</strong></p>`
+  '03-curiosidade-javascript-10-dias': [
+    `<div class="kicker">// curiosidade dev</div>
+     <h1>JavaScript foi<br>criado em<br><span class="accent">10 dias</span>.</h1>
+     <p class="lead">E hoje roda em praticamente<br>todo site da internet.</p>`,
+    `<div class="kicker">// maio de 1995</div>
+     <h2>Brendan Eich,<br>na <span class="accent">Netscape</span>.</h2>
+     <p class="lead">A empresa queria uma linguagem simples para deixar as páginas <strong>interativas</strong> — e queria rápido.</p>`,
+    `<div class="kicker">$ git log --oneline</div>
+     ${term('nomes.txt', `<span class="m">#1</span> Mocha\n<span class="m">#2</span> LiveScript\n<span class="m">#3</span> <span class="y">JavaScript</span>`)}
+     <h2>Três nomes<br>no mesmo ano.</h2>`,
+    `<h2>Não tem nada a ver<br>com <span class="accent">Java</span>.</h2>
+     <p class="lead">O nome foi <strong>marketing</strong>: Java era a linguagem da moda, e a Netscape tinha parceria com a Sun, criadora do Java.</p>`,
+    `<div class="kicker">// herança da pressa</div>
+     ${term('console', `<span class="p">&gt;</span> typeof null\n<span class="s">'object'</span>`)}
+     <p class="lead"><strong>null</strong> não é objeto. É um bug de 1995 que <strong>não dá mais para corrigir</strong> sem quebrar a web.</p>
+     <div class="tags"><span>#curiosidadedev</span></div>`
   ],
-  '03-cabecalhos-seguranca': [
+  '04-dica-cabecalhos-seguranca': [
     `<div class="kicker">// segurança web</div>
      <h1><span class="accent">5 cabeçalhos</span><br>HTTP que deixam<br>seu site mais<br>seguro.</h1>
      <p class="lead">Custam zero. O meu site<br>não tinha nenhum. 🔒</p>`,
@@ -131,27 +140,32 @@ const posts = {
      ${term('public/_headers', `<span class="y">/*</span>\n  <span class="k">Content-Security-Policy</span>: ...\n  <span class="k">Strict-Transport-Security</span>: ...\n  <span class="k">X-Frame-Options</span>: DENY\n  <span class="k">X-Content-Type-Options</span>: nosniff`)}
      <p class="note">salva pra checar no seu projeto ✓</p>`
   ],
-  '04-suporte-perguntas': [
-    `<div class="kicker">// suporte técnico</div>
-     ${term('chamado #1024', `<span class="m">usuário:</span> não está funcionando.\n\n<span class="p">$</span> o que mudou?\n<span class="p">$</span> quando começou?\n<span class="p">$</span> dá pra reproduzir?`)}
-     <h2>"Não funciona" é o <span class="accent">começo</span>,<br>não o diagnóstico.</h2>`
+  '05-curiosidade-http-418': [
+    `<div class="kicker">// curiosidade dev</div>
+     <h1><span class="accent">HTTP 418</span>:<br>I'm a teapot.</h1>
+     <p class="lead">Sim, existe um código de erro<br>para "sou um bule de chá".</p>`,
+    `<div class="kicker">// 1º de abril de 1998</div>
+     ${term('HTCPCP/1.0', `<span class="p">BREW</span> /pot-0 HTCPCP/1.0\n\nHTCPCP/1.0 <span class="y">418 I'm a teapot</span>`)}
+     <p class="lead">A <strong>RFC 2324</strong> criou, de brincadeira, um protocolo para controlar cafeteiras pela internet.</p>`,
+    `<h2>Pediu café<br>para um bule?<br><span class="accent">Erro 418.</span></h2>
+     <p class="lead">O servidor se recusa a passar café porque... <strong>ele é um bule</strong>.</p>`,
+    `<div class="kicker">// era piada</div>
+     <h2>Virou <span class="green">tradição</span>.</h2>
+     <p class="lead">Em 2017 tentaram tirar o 418 de bibliotecas populares, e a comunidade reagiu com o <strong>"Save 418"</strong>. Hoje o código é reservado oficialmente.</p>
+     <div class="tags"><span>#curiosidadedev</span></div>`
   ],
-  '05-landing-pages': [
-    `<div class="kicker">// pequenos negócios</div>
-     <h1>O que uma<br><span class="accent">landing page</span><br>precisa ter.</h1>
-     <p class="lead">Não precisa ser complicada.<br>Precisa ser <strong>clara</strong>.</p>`,
-    `<div class="num">01</div><h2>Em 5 segundos:<br><span class="accent">o que você faz</span><br>e para quem.</h2>
-     <p class="lead">Se a pessoa precisa rolar para entender, você já perdeu ela.</p>`,
-    `<div class="num">02</div><h2>Um botão<br><span class="green">principal</span>.</h2>
-     <p class="lead">WhatsApp, orçamento ou agendar. Um caminho claro, não cinco.</p>`,
-    `<div class="num">03</div><h2>Prova<br><span class="accent">de verdade</span>.</h2>
-     <p class="lead">Fotos reais, depoimentos de clientes e endereço. Confiança vende.</p>`,
-    `<div class="num">04</div><h2>Rápida<br><span class="accent">no celular</span>.</h2>
-     <p class="lead">A maior parte dos acessos vem do celular. Cada segundo de espera custa clientes.</p>`,
-    `<div class="kicker">$ git status</div>
-     <h2>Precisa de uma<br><span class="green">landing page</span>?</h2>
-     <p class="lead">Estou aberto a projetos.<br>Chama no direct ou pelo link da bio.</p>
-     <span class="cta">carloswestfal.dev ↗</span>`
+  '06-curiosidade-rebeccapurple': [
+    `<div class="kicker">// curiosidade dev</div>
+     <h1>Existe uma cor<br>no CSS com<br><span class="accent">nome de pessoa</span>.</h1>`,
+    `<div class="kicker">$ cat estilo.css</div>
+     ${term('estilo.css', `<span class="y">.destaque</span> {\n  <span class="k">color</span>: <span class="s">rebeccapurple</span>;\n}`)}
+     <div class="swatch"><i></i><span>#663399</span></div>`,
+    `<h2>Rebecca Meyer.</h2>
+     <p class="lead">Filha de <strong>Eric Meyer</strong>, um dos pioneiros do CSS. Ela faleceu em 2014, no dia em que completava 6 anos.</p>`,
+    `<div class="kicker">// a comunidade pediu</div>
+     <h2>E a cor entrou<br>na <span class="accent">especificação</span>.</h2>
+     <p class="lead">O roxo favorito dela virou <strong>rebeccapurple</strong> no CSS Color Level 4. Funciona em todos os navegadores.</p>
+     <div class="tags"><span>#curiosidadedev</span></div>`
   ]
 };
 

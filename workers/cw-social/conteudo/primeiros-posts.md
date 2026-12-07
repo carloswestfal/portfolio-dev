@@ -1,65 +1,53 @@
-# Primeiros posts — @carloswestfal.dev
+# Posts — @carloswestfal.dev
 
-Rascunhos para aprovar. Nada aqui é publicado até ser aprovado.
-Sugestão de ritmo: 2 posts por semana (terça e quinta, por volta de 12h).
-
----
-
-## 1. Apresentação — carrossel (5 slides)
-
-**Slides**
-1. `$ whoami` → **Carlos Westfal** · desenvolvedor back-end
-2. O que eu faço: suporte técnico + back-end (PHP, PostgreSQL)
-3. Stack: PHP · PostgreSQL · SQL · Git · Linux · HTML/CSS/JS
-4. O que você vai ver aqui: bastidores de projetos, dicas de back-end e web
-5. `$ git status` → aberto a novos projetos · link na bio
-
-**Legenda**
-> Prazer, Carlos 👋
->
-> Sou técnico em Desenvolvimento de Sistemas e trabalho com suporte técnico e desenvolvimento back-end. No dia a dia: investigar problemas, lidar com dados e melhorar sistemas.
->
-> Por aqui vou mostrar os bastidores dos meus projetos, dicas de back-end e web, e o que eu for construindo.
->
-> Portfólio no link da bio 🔗
->
-> #desenvolvedor #backend #php #postgresql #programacao #devbr
+Linha editorial: **curiosidades dev** intercaladas com **dicas práticas de web**.
+Ritmo sugerido: 2 posts por semana (terça e quinta, por volta de 12h).
+Nada é publicado sem aprovação. As imagens estão em `imagens/` (JPEG 1080×1350) e são geradas por `gerar-slides.cjs`.
 
 ---
 
-## 2. Bastidores — carrossel (antes/depois do portfólio)
+## 01 · Curiosidade: o primeiro bug — carrossel (4)
 
-**Slides**
-1. "Transformei meu portfólio num repositório"
-2. Print do visual antigo
-3. Print do visual novo (README, lista de arquivos, stack.json)
-4. Detalhe: o último commit aparece em tempo real, puxado da API do GitHub
-5. Stack: HTML, CSS e JS puros · deploy automático na Cloudflare
-
-**Legenda**
-> Se eu sou dev, meu portfólio tinha que parecer um repositório. 🗂️
+> O primeiro bug da história era um inseto de verdade. 🪲
 >
-> Refiz o carloswestfal.dev com cara de projeto no GitHub: README, lista de arquivos, stack em JSON e o último commit aparecendo em tempo real.
+> Em 9 de setembro de 1947, a equipe do Harvard Mark II encontrou uma mariposa presa num relé do computador. Colaram o inseto no caderno de registros com a anotação: "First actual case of bug being found."
 >
-> Tudo em HTML, CSS e JavaScript puros, sem framework, com deploy automático na Cloudflare a cada push.
+> O detalhe: a palavra "bug" já era usada para defeitos desde o século XIX. A graça era justamente achar um bug de verdade.
 >
-> O que achou? 👇
+> Você conhecia essa? 👇
 >
-> #webdev #portfolio #frontend #javascript #cloudflare #devbr
+> #curiosidadedev #programacao #historiadacomputacao #desenvolvedor #devbr
 
 ---
 
-## 3. Dica de segurança — carrossel
+## 02 · Dica: o que uma landing page precisa ter — carrossel (6)
 
-**Slides**
-1. "5 cabeçalhos HTTP que deixam seu site mais seguro"
-2. `Content-Security-Policy` — define de onde scripts podem vir
-3. `Strict-Transport-Security` — obriga HTTPS
-4. `X-Frame-Options` — impede seu site de ser embutido em outro (clickjacking)
-5. `X-Content-Type-Options: nosniff` e `Referrer-Policy`
-6. "Na Cloudflare dá pra configurar tudo num arquivo `_headers`"
+> Uma landing page não precisa ser complicada. Precisa ser clara. 🎯
+>
+> Se você tem um negócio pequeno, esses 4 itens já colocam sua página à frente da maioria.
+>
+> Estou aberto a projetos — chama no direct ou pelo link da bio.
+>
+> #landingpage #pequenosnegocios #webdesign #marketingdigital #devbr
 
-**Legenda**
+---
+
+## 03 · Curiosidade: JavaScript em 10 dias — carrossel (5)
+
+> A linguagem que roda em quase todo site da internet foi criada em 10 dias. ⚡
+>
+> Em maio de 1995, Brendan Eich criou o JavaScript na Netscape. Ele se chamou Mocha, depois LiveScript, e só então JavaScript — por marketing, já que o Java estava na moda.
+>
+> E a pressa deixou marcas: até hoje `typeof null` retorna "object".
+>
+> Qual esquisitice do JavaScript você já encontrou? 👇
+>
+> #curiosidadedev #javascript #webdev #programacao #devbr
+
+---
+
+## 04 · Dica: 5 cabeçalhos HTTP de segurança — carrossel (6)
+
 > Seu site pode estar no ar sem nenhuma dessas proteções — o meu estava. 🔒
 >
 > Esses cabeçalhos não custam nada e fecham portas comuns de ataque. Salva pra checar no seu projeto.
@@ -68,41 +56,24 @@ Sugestão de ritmo: 2 posts por semana (terça e quinta, por volta de 12h).
 
 ---
 
-## 4. Suporte técnico — post único
+## 05 · Curiosidade: HTTP 418 — carrossel (4)
 
-**Imagem:** terminal com o texto "não funciona" → "o que mudou? quando começou? dá pra reproduzir?"
-
-**Legenda**
-> "Não está funcionando" é o começo da investigação, não o diagnóstico. 🔍
+> Existe um código HTTP oficial para "sou um bule de chá". ☕
 >
-> Minhas três primeiras perguntas no suporte:
-> 1. O que mudou?
-> 2. Quando começou?
-> 3. Dá para reproduzir?
+> Em 1º de abril de 1998, a RFC 2324 criou, de brincadeira, um protocolo para controlar cafeteiras pela internet. Se você pedir café a um bule, a resposta é 418 I'm a teapot.
 >
-> Com essas respostas, metade dos problemas já aponta a causa.
+> Em 2017 quiseram remover o 418 de bibliotecas populares, e a comunidade salvou o código com o movimento "Save 418". Hoje ele é reservado oficialmente.
 >
-> Qual pergunta você sempre faz? 👇
->
-> #suportetecnico #ti #desenvolvedor #devbr
+> #curiosidadedev #http #webdev #backend #devbr
 
 ---
 
-## 5. Landing pages — carrossel
+## 06 · Curiosidade: rebeccapurple — carrossel (4)
 
-**Slides**
-1. "O que uma landing page de pequeno negócio precisa ter"
-2. Em 5 segundos: o que você faz e para quem
-3. Um botão principal claro (WhatsApp, orçamento, agendar)
-4. Prova: fotos reais, depoimentos, endereço
-5. Rápida no celular — a maioria dos acessos vem de lá
-6. "Precisa de uma? Fala comigo — link na bio"
-
-**Legenda**
-> Uma landing page não precisa ser complicada. Precisa ser clara. 🎯
+> Existe uma cor no CSS com nome de pessoa. 💜
 >
-> Se você tem um negócio pequeno, esses 4 itens já colocam sua página à frente da maioria.
+> rebeccapurple (#663399) homenageia Rebecca Meyer, filha de Eric Meyer, um dos pioneiros do CSS. Ela faleceu em 2014, no dia em que completava 6 anos, e roxo era a cor favorita dela.
 >
-> Estou aberto a projetos — chama no direct ou pelo link da bio.
+> A comunidade pediu, e a cor entrou na especificação do CSS. Funciona em todos os navegadores.
 >
-> #landingpage #pequenosnegocios #webdesign #marketingdigital #devbr
+> #curiosidadedev #css #frontend #webdev #devbr
