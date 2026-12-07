@@ -1,7 +1,7 @@
 # Cabeçalhos de segurança aplicados pela Cloudflare a todos os arquivos.
 # Se o <script> inline do index.html mudar, recalcule o hash sha256 da CSP.
 /*
-  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-f0LTS6NJMRTgrPq4jY4l7Y3DOwf4awDaO7/yapUiS4U=' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.github.com https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-2ULn9zGen28ISJP2x2HmBkWLsNKk54eBsZetT0BpEvc=' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src https://api.github.com https://cloudflareinsights.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

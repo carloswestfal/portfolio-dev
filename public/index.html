@@ -1,10 +1,11 @@
 <!DOCTYPE html>
+
 <html data-theme="dark" lang="pt-BR">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="dark light" name="color-scheme"/>
-<meta content="#0b0f14" name="theme-color"/>
+<meta content="#080e1a" name="theme-color"/>
 <meta content="Carlos Westfal — desenvolvedor com atuação em suporte técnico e back-end. Projetos, tecnologias e soluções digitais." name="description"/>
 <meta content="website" property="og:type"/>
 <meta content="pt_BR" property="og:locale"/>
@@ -15,217 +16,165 @@
 <link href="/favicon.svg" rel="icon" type="image/svg+xml"/>
 <title>Carlos Westfal — Desenvolvedor Back-end &amp; Web</title>
 <script>
-  // Aplica a preferência salva antes do CSS aparecer, evitando piscar entre os temas.
-  try {
-    const saved = localStorage.getItem('cw-theme');
-    if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-  } catch (_) {}
-</script>
+    // Aplica a preferência salva antes do CSS aparecer, evitando piscar entre os temas.
+    try {
+      const saved = localStorage.getItem('cw-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+    } catch (_) {}
+  </script>
 <link href="/styles.css" rel="stylesheet"/>
-<script defer src="/script.js"></script>
+<script defer="" src="/script.js"></script>
 </head>
 <body>
-<a class="skip-link" data-i18n="skip" href="#readme">Pular para o conteúdo</a>
-
-<!-- BARRA SUPERIOR -->
-<header class="topbar" id="topo">
-  <div class="container topbar-inner">
-    <a aria-label="Carlos Westfal, início" class="brand" data-i18n-aria="brand-aria" href="#readme">cw<span>.</span></a>
-    <div class="repo-path">
-      <svg aria-hidden="true" class="icon" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.09a.25.25 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
-      <a class="repo-owner" href="https://github.com/carloswestfal" rel="noopener noreferrer" target="_blank">carloswestfal</a>
-      <span aria-hidden="true" class="repo-slash">/</span>
-      <a class="repo-name" href="#readme">portfolio</a>
-      <span class="badge" data-i18n="badge-public">Público</span>
-    </div>
-    <div class="topbar-actions">
-      <div aria-label="Idioma do site" class="language-switch" data-i18n-aria="language-group" role="group">
-        <button aria-pressed="true" class="language-option is-active" data-lang="pt-BR" lang="pt-BR" title="Português do Brasil" type="button">PT</button>
-        <button aria-pressed="false" class="language-option" data-lang="en" lang="en" title="English" type="button">EN</button>
-      </div>
-      <button aria-label="Ativar tema claro" class="icon-button" data-i18n-title="theme-tooltip" id="theme-toggle" title="Alternar tema" type="button">
-        <span aria-hidden="true" id="theme-icon">☀</span>
-      </button>
-      <a class="button button-small" href="https://github.com/carloswestfal" rel="noopener noreferrer" target="_blank">
-        <svg aria-hidden="true" class="icon" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.01 8.01 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
-        <span class="hide-sm">GitHub</span>
-      </a>
-    </div>
-  </div>
-  <nav aria-label="Seções" class="container repo-tabs" data-i18n-aria="tabs-aria">
-    <a class="is-active" href="#readme"><span aria-hidden="true" class="tab-icon">&lt;/&gt;</span> <span data-i18n="tab-readme">README</span></a>
-    <a href="#sobre"><span aria-hidden="true" class="tab-icon">◎</span> <span data-i18n="tab-about">Sobre</span></a>
-    <a href="#stack"><span aria-hidden="true" class="tab-icon">{ }</span> <span data-i18n="tab-stack">Stack</span></a>
-    <a href="#projetos"><span aria-hidden="true" class="tab-icon">▦</span> <span data-i18n="tab-projects">Projetos</span> <span class="counter">2</span></a>
-    <a href="#contato"><span aria-hidden="true" class="tab-icon">@</span> <span data-i18n="tab-contact">Contato</span></a>
-  </nav>
+<a class="skip-link" data-i18n="skip" href="#conteudo">Pular para o conteúdo</a>
+<div aria-hidden="true" class="site-glow"></div>
+<header class="site-header" id="topo">
+<div class="container header-inner">
+<a aria-label="Carlos Westfal, início" class="brand" data-i18n-aria="brand-aria" href="#inicio">cw<span>.</span></a>
+<nav aria-label="Navegação principal" class="site-nav" id="site-nav">
+<a data-i18n="nav-about" href="#sobre">Sobre</a>
+<a data-i18n="nav-skills" href="#tecnologias">Tecnologias</a>
+<a data-i18n="nav-projects" href="#projetos">Projetos</a>
+<a data-i18n="nav-contact" href="#contato">Contato</a>
+</nav>
+<div class="header-actions">
+<a class="header-cta" data-i18n="header-cta" href="#contato">Vamos conversar <span aria-hidden="true">↗</span></a>
+<div aria-label="Idioma do site" class="language-switch" data-i18n-aria="language-group" id="language-switch" role="group">
+<button aria-pressed="true" class="language-option is-active" data-lang="pt-BR" lang="pt-BR" title="Português do Brasil" type="button">PT</button>
+<span aria-hidden="true" class="language-separator">/</span>
+<button aria-pressed="false" class="language-option" data-lang="en" lang="en" title="English" type="button">EN</button>
+</div><button aria-label="Ativar tema claro" class="icon-button theme-toggle" data-i18n-title="theme-tooltip" id="theme-toggle" title="Alternar tema" type="button">
+<span aria-hidden="true" id="theme-icon">☀</span>
+</button>
+<button aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menu" class="icon-button menu-toggle" id="menu-toggle" type="button">
+<span aria-hidden="true" class="hamburger"><span></span><span></span><span></span></span>
+</button>
+</div>
+</div>
 </header>
-
-<main class="container repo-layout" id="conteudo">
-  <div class="repo-main">
-
-    <!-- BARRA DE BRANCH -->
-    <div class="branch-bar">
-      <span class="branch-pill"><svg aria-hidden="true" class="icon" viewBox="0 0 16 16"><path d="M9.5 3.25a2.25 2.25 0 1 1 3 2.12V6A2.5 2.5 0 0 1 10 8.5H6a1 1 0 0 0-1 1v1.13a2.25 2.25 0 1 1-1.5 0V5.37a2.25 2.25 0 1 1 1.5 0v1.66A2.5 2.5 0 0 1 6 7h4a1 1 0 0 0 1-1v-.63a2.25 2.25 0 0 1-1.5-2.12ZM4.25 12a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5ZM3.5 3.25a.75.75 0 1 0 1.5 0 .75.75 0 0 0-1.5 0Zm8.25-.75a.75.75 0 1 0 0 1.5.75.75 0 0 0 0-1.5Z"/></svg> main</span>
-      <span class="branch-meta" data-i18n="branch-meta"><strong>2</strong> projetos · <strong>1</strong> em produção</span>
-      <a class="button button-primary button-small code-button" href="https://github.com/carloswestfal/portfolio-dev" rel="noopener noreferrer" target="_blank">&lt;&gt; <span data-i18n="code-button">Código</span></a>
-    </div>
-
-    <!-- ARQUIVOS -->
-    <div class="file-box">
-      <div class="commit-row">
-        <span aria-hidden="true" class="avatar">cw</span>
-        <a class="commit-author" href="https://github.com/carloswestfal" rel="noopener noreferrer" target="_blank">carloswestfal</a>
-        <a class="commit-message" href="https://github.com/carloswestfal/portfolio-dev/commits/main" id="commit-message" rel="noopener noreferrer" target="_blank" data-i18n="commit-fallback">Ver histórico de commits</a>
-        <span class="commit-info"><code id="commit-sha"></code> <time id="commit-date"></time></span>
-      </div>
-      <ul class="file-list">
-        <li><a href="#readme"><svg aria-hidden="true" class="icon file-icon" viewBox="0 0 16 16"><path d="M2 1.75C2 .78 2.78 0 3.75 0h6.59c.47 0 .91.18 1.24.51l2.91 2.91c.33.33.51.77.51 1.24v9.59A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .14.11.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.06V4.25c0 .14.11.25.25.25h2.69Z"/></svg><span class="file-name">README.md</span><span class="file-desc" data-i18n="file-readme">apresentação</span></a></li>
-        <li><a href="#sobre"><svg aria-hidden="true" class="icon file-icon" viewBox="0 0 16 16"><path d="M2 1.75C2 .78 2.78 0 3.75 0h6.59c.47 0 .91.18 1.24.51l2.91 2.91c.33.33.51.77.51 1.24v9.59A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .14.11.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.06V4.25c0 .14.11.25.25.25h2.69Z"/></svg><span class="file-name">sobre.md</span><span class="file-desc" data-i18n="file-about">quem sou e o que faço</span></a></li>
-        <li><a href="#stack"><svg aria-hidden="true" class="icon file-icon" viewBox="0 0 16 16"><path d="M2 1.75C2 .78 2.78 0 3.75 0h6.59c.47 0 .91.18 1.24.51l2.91 2.91c.33.33.51.77.51 1.24v9.59A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .14.11.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.06V4.25c0 .14.11.25.25.25h2.69Z"/></svg><span class="file-name">stack.json</span><span class="file-desc" data-i18n="file-stack">tecnologias que uso</span></a></li>
-        <li><a href="#projetos"><svg aria-hidden="true" class="icon folder-icon" viewBox="0 0 16 16"><path d="M1.75 1A1.75 1.75 0 0 0 0 2.75v10.5C0 14.22.78 15 1.75 15h12.5A1.75 1.75 0 0 0 16 13.25v-8.5A1.75 1.75 0 0 0 14.25 3H7.5a.25.25 0 0 1-.2-.1l-.9-1.2C6.07 1.26 5.55 1 5 1H1.75Z"/></svg><span class="file-name">projetos/</span><span class="file-desc" data-i18n="file-projects">o que estou construindo</span></a></li>
-        <li><a href="#contato"><svg aria-hidden="true" class="icon file-icon" viewBox="0 0 16 16"><path d="M2 1.75C2 .78 2.78 0 3.75 0h6.59c.47 0 .91.18 1.24.51l2.91 2.91c.33.33.51.77.51 1.24v9.59A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .14.11.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5Zm6.75.06V4.25c0 .14.11.25.25.25h2.69Z"/></svg><span class="file-name">contato.sh</span><span class="file-desc" data-i18n="file-contact">como falar comigo</span></a></li>
-      </ul>
-    </div>
-
-    <!-- README -->
-    <article aria-labelledby="readme-title" class="readme" id="readme">
-      <div class="readme-header">
-        <span aria-hidden="true" class="readme-icon">☰</span> README.md
-      </div>
-      <div class="readme-body">
-
-        <section class="md-section">
-          <h1 id="readme-title"><span aria-hidden="true" class="md-hash">#</span> Carlos Westfal</h1>
-          <p class="md-tagline" data-i18n="hero-tagline">Desenvolvedor back-end · suporte técnico · web</p>
-          <div class="shields" aria-hidden="true">
-            <span class="shield"><b>status</b><i class="shield-green" data-i18n="shield-status">aberto a projetos</i></span>
-            <span class="shield"><b>stack</b><i>PHP · PostgreSQL</i></span>
-            <span class="shield"><b>deploy</b><i class="shield-orange">cloudflare</i></span>
-          </div>
-          <p class="lead" data-i18n="hero-lead">Olá, sou <strong>Carlos Westfal</strong>. Atuo com suporte técnico e desenvolvimento back-end, conectando lógica, organização e criatividade para resolver problemas reais.</p>
-
-          <div aria-label="Terminal ilustrativo com apresentação e tecnologias" class="terminal" data-i18n-aria="terminal-label" role="img">
-            <div class="terminal-bar"><span aria-hidden="true" class="dots"><i></i><i></i><i></i></span><span>carlos@portfolio: ~</span></div>
-            <pre class="terminal-body"><span class="t-prompt">$</span> whoami
-Carlos Westfal <span class="t-muted">// developer</span>
-<span class="t-prompt">$</span> cat stack.txt
-<span class="t-blue">PHP</span> · PostgreSQL · Git · Linux
-<span class="t-prompt">$</span> git status
-<span data-i18n="terminal-status">On branch <span class="t-green">main</span> — aberto a novos projetos</span>
-<span class="t-prompt">$</span> <span aria-hidden="true" class="cursor"></span></pre>
-          </div>
-        </section>
-
-        <section aria-labelledby="sobre-title" class="md-section" id="sobre">
-          <h2 id="sobre-title"><span aria-hidden="true" class="md-hash">##</span> <span data-i18n="about-title">Sobre</span></h2>
-          <p data-i18n="about-one">Sou técnico em Desenvolvimento de Sistemas e atuo profissionalmente com suporte técnico e desenvolvimento back-end. Meu dia a dia envolve investigar problemas, trabalhar com dados e evoluir soluções.</p>
-          <p data-i18n="about-two">Também construo projetos próprios para a web, com atenção a organização, acessibilidade e desempenho.</p>
-          <ul class="md-list">
-            <li data-i18n="about-item-one"><code>suporte</code> investigação e resolução de problemas</li>
-            <li data-i18n="about-item-two"><code>back-end</code> PHP, PostgreSQL e dados</li>
-            <li data-i18n="about-item-three"><code>web</code> páginas rápidas, acessíveis e responsivas</li>
-          </ul>
-        </section>
-
-        <section aria-labelledby="stack-title" class="md-section" id="stack">
-          <h2 id="stack-title"><span aria-hidden="true" class="md-hash">##</span> Stack</h2>
-          <div class="code-block">
-            <div class="code-header"><span>stack.json</span><span class="code-lang">JSON</span></div>
-<pre><code>{
-  <span class="c-key">"backend"</span>: [<span class="c-str">"PHP"</span>, <span class="c-str">"PostgreSQL"</span>, <span class="c-str">"SQL"</span>],
-  <span class="c-key">"web"</span>:     [<span class="c-str">"HTML"</span>, <span class="c-str">"CSS"</span>, <span class="c-str">"JavaScript"</span>],
-  <span class="c-key">"tools"</span>:   [<span class="c-str">"Git"</span>, <span class="c-str">"GitHub"</span>, <span class="c-str">"Linux"</span>, <span class="c-str">"Cloudflare"</span>]
-}</code></pre>
-          </div>
-        </section>
-
-        <section aria-labelledby="projetos-title" class="md-section" id="projetos">
-          <h2 id="projetos-title"><span aria-hidden="true" class="md-hash">##</span> <span data-i18n="projects-title">Projetos</span></h2>
-          <div class="repo-cards">
-            <article class="repo-card">
-              <div class="repo-card-head">
-                <svg aria-hidden="true" class="icon" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg>
-                <h3><a href="https://github.com/carloswestfal/portfolio-dev" rel="noopener noreferrer" target="_blank">portfolio-dev</a></h3>
-                <span class="badge badge-green" data-i18n="project-one-status">No ar</span>
-              </div>
-              <p data-i18n="project-one-desc">Este portfólio: tema claro/escuro, PT/EN, responsivo e deploy automático na Cloudflare.</p>
-              <div class="repo-card-foot">
-                <span class="lang"><i class="dot dot-html"></i>HTML</span>
-                <span class="lang"><i class="dot dot-css"></i>CSS</span>
-                <span class="lang"><i class="dot dot-js"></i>JavaScript</span>
-                <a href="https://carloswestfal.dev/" rel="noopener noreferrer" target="_blank" data-i18n="project-one-view">ver site ↗</a>
-              </div>
-            </article>
-            <article class="repo-card">
-              <div class="repo-card-head">
-                <svg aria-hidden="true" class="icon" viewBox="0 0 16 16"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.71 1.71.75.75 0 0 1-1.06 1.06A2.49 2.49 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.71A2.49 2.49 0 0 1 4.5 9h8Z"/></svg>
-                <h3>landing-pages</h3>
-                <span class="badge" data-i18n="project-two-status">Planejamento</span>
-              </div>
-              <p data-i18n="project-two-desc">Páginas para pequenos negócios, pensadas para apresentar serviços de forma clara, rápida e profissional.</p>
-              <div class="repo-card-foot">
-                <span class="lang"><i class="dot dot-html"></i>HTML</span>
-                <span class="lang"><i class="dot dot-css"></i>CSS</span>
-                <span class="topic-inline">UX · SEO</span>
-                <span class="muted" data-i18n="project-two-future">em breve</span>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section aria-labelledby="contato-title" class="md-section" id="contato">
-          <h2 id="contato-title"><span aria-hidden="true" class="md-hash">##</span> <span data-i18n="contact-title">Contato</span></h2>
-          <p data-i18n="contact-desc">Estou aberto a conversar sobre landing pages e projetos web para pequenos negócios. Vamos construir algo juntos?</p>
-          <div class="code-block">
-            <div class="code-header"><span>contato.sh</span><span class="code-lang">bash</span></div>
-<pre><code><span class="c-comment" data-i18n="contact-comment"># a forma mais rápida de falar comigo</span>
-<span class="c-key">EMAIL</span>=<a class="c-str" href="mailto:contato@carloswestfal.dev">"contato@carloswestfal.dev"</a>
-<span class="c-key">GITHUB</span>=<a class="c-str" href="https://github.com/carloswestfal" rel="noopener noreferrer" target="_blank">"github.com/carloswestfal"</a></code></pre>
-          </div>
-          <div class="actions">
-            <a class="button button-primary" data-i18n="contact-email-cta" href="mailto:contato@carloswestfal.dev?subject=Contato%20pelo%20portf%C3%B3lio">Enviar um e-mail ↗</a>
-            <a class="button" data-i18n="contact-github-cta" href="https://github.com/carloswestfal" rel="noopener noreferrer" target="_blank">Ver meu GitHub ↗</a>
-          </div>
-        </section>
-
-      </div>
-    </article>
-  </div>
-
-  <!-- LATERAL -->
-  <aside aria-labelledby="aside-title" class="repo-aside">
-    <h2 data-i18n="aside-title" id="aside-title">Sobre</h2>
-    <p data-i18n="aside-desc">Desenvolvedor back-end e web. Projetos reais, código limpo e soluções digitais.</p>
-    <ul class="aside-links">
-      <li><span aria-hidden="true">🔗</span> <a href="https://carloswestfal.dev/">carloswestfal.dev</a></li>
-      <li><span aria-hidden="true">✉</span> <a href="mailto:contato@carloswestfal.dev">contato@carloswestfal.dev</a></li>
-      <li><span aria-hidden="true">⌥</span> <a href="https://github.com/carloswestfal" rel="noopener noreferrer" target="_blank">github.com/carloswestfal</a></li>
-    </ul>
-    <div class="topics">
-      <span>back-end</span><span>php</span><span>postgresql</span><span>sql</span><span>linux</span><span>web</span><span>cloudflare</span>
-    </div>
-    <p class="aside-status"><i class="status-dot"></i> <span data-i18n="aside-status">Aberto a novos projetos</span></p>
-
-    <div class="aside-block">
-      <h3 data-i18n="aside-languages">Linguagens</h3>
-      <div aria-hidden="true" class="lang-bar"><i class="dot-php"></i><i class="dot-sql"></i><i class="dot-js"></i><i class="dot-html"></i><i class="dot-css"></i></div>
-      <ul class="lang-list">
-        <li><i class="dot dot-php"></i>PHP</li>
-        <li><i class="dot dot-sql"></i>SQL</li>
-        <li><i class="dot dot-js"></i>JavaScript</li>
-        <li><i class="dot dot-html"></i>HTML</li>
-        <li><i class="dot dot-css"></i>CSS</li>
-      </ul>
-    </div>
-  </aside>
+<main id="conteudo">
+<!-- 01 / HERO -->
+<section aria-labelledby="hero-title" class="hero section-grid container" id="inicio">
+<div class="hero-copy reveal">
+<p class="eyebrow" data-i18n="hero-eyebrow"><span aria-hidden="true" class="eyebrow-dot"></span> BACK-END, WEB &amp; SOLUÇÕES DIGITAIS</p>
+<h1 data-i18n="hero-title" id="hero-title">Transformando ideias em <span class="text-accent">soluções digitais.</span></h1>
+<p class="lead" data-i18n="hero-lead">Olá, sou <strong>Carlos Westfal</strong>. Atuo com suporte técnico e desenvolvimento back-end, conectando lógica, organização e criatividade para resolver problemas reais.</p>
+<div class="hero-actions">
+<a class="button button-primary" data-i18n="hero-projects" href="#projetos">Explorar projetos <span aria-hidden="true">↗</span></a>
+<a class="button button-outline" data-i18n="hero-github" href="https://github.com/carloswestfal" rel="noopener noreferrer" target="_blank">Meu GitHub <span aria-hidden="true">↗</span></a>
+</div>
+<div class="hero-footnote" data-i18n="hero-footnote"><span aria-hidden="true" class="line"></span> Projetos reais. Código no ar.</div>
+</div>
+<div class="hero-visual reveal">
+<div aria-label="Terminal ilustrativo com apresentação e tecnologias" class="terminal-card" data-i18n-aria="terminal-label">
+<div class="terminal-bar">
+<div aria-hidden="true" class="window-dots"><i></i><i></i><i></i></div>
+<span>carlos@portfolio: ~</span>
+<span class="terminal-pill">bash</span>
+</div>
+<div class="terminal-content">
+<div class="terminal-line"><span class="terminal-dollar">➜</span> <span class="terminal-cmd">whoami</span></div>
+<div class="terminal-value">Carlos Westfal <span class="terminal-muted">// Developer</span></div>
+<div class="terminal-line"><span class="terminal-dollar">➜</span> <span class="terminal-cmd">cat stack.txt</span></div>
+<div class="terminal-value"><span class="terminal-blue">PHP</span> · PostgreSQL · Git · Linux</div>
+<div class="terminal-line"><span class="terminal-dollar">➜</span> <span aria-hidden="true" class="cursor"></span></div>
+</div>
+<div class="terminal-bottom" data-i18n="terminal-bottom"><span aria-hidden="true" class="status-light"></span> Sempre construindo algo novo <span>01 / 03</span></div>
+</div>
+<div aria-hidden="true" class="floating-tag floating-tag-a"><span>✦</span> web development</div>
+<div aria-hidden="true" class="floating-tag floating-tag-b"><span>◉</span> build → deploy</div>
+</div>
+</section>
+<!-- 02 / SOBRE -->
+<section aria-labelledby="sobre-title" class="section container" id="sobre">
+<div class="about-layout">
+<div class="reveal">
+<p class="section-kicker" data-i18n="about-kicker">01 <span>/</span> SOBRE MIM</p>
+<h2 data-i18n="about-title" id="sobre-title">Curiosidade para aprender. <span class="text-accent">Foco para construir.</span></h2>
+</div>
+<div class="about-copy reveal">
+<p data-i18n="about-one">Sou técnico em Desenvolvimento de Sistemas e atuo profissionalmente com suporte técnico e desenvolvimento back-end. Meu dia a dia envolve investigar problemas, trabalhar com dados e evoluir soluções.</p>
+<p data-i18n="about-two">Também construo projetos próprios para a web, com atenção a organização, acessibilidade e desempenho.</p>
+<div class="about-highlights">
+<div><span>01</span><strong data-i18n="about-highlight-one">Experiência prática</strong><small data-i18n="about-highlight-one-detail">Suporte, back-end e dados</small></div>
+<div><span>02</span><strong data-i18n="about-highlight-two">Projetos web</strong><small data-i18n="about-highlight-two-detail">Rápidos, acessíveis e responsivos</small></div>
+</div>
+</div>
+</div>
+</section>
+<!-- 03 / TECNOLOGIAS -->
+<section aria-labelledby="tecnologias-title" class="section section-tonal" id="tecnologias">
+<div class="container">
+<div class="section-heading reveal">
+<p class="section-kicker" data-i18n="skills-kicker">02 <span>/</span> TECNOLOGIAS</p>
+<h2 data-i18n="skills-title" id="tecnologias-title">Ferramentas que fazem parte da minha jornada<span class="text-accent">.</span></h2>
+<p data-i18n="skills-description">Tecnologias que utilizo no trabalho e nos meus projetos.</p>
+</div>
+<div class="skill-layout">
+<article class="skill-panel reveal">
+<div class="skill-panel-heading"><span class="skill-symbol">{ }</span><div><h3 data-i18n="skills-professional">Desenvolvimento &amp; dados</h3><p data-i18n="skills-professional-description">Prática profissional e projetos</p></div></div>
+<div class="tag-group"><span>PHP</span><span>PostgreSQL</span><span>SQL</span><span>Git &amp; GitHub</span><span>Linux</span></div>
+</article>
+<article class="skill-panel reveal">
+<div class="skill-panel-heading"><span class="skill-symbol">&lt;/&gt;</span><div><h3 data-i18n="skills-learning">Web &amp; front-end</h3><p data-i18n="skills-learning-description">Interfaces rápidas e acessíveis</p></div></div>
+<div class="tag-group"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Cloudflare</span></div>
+</article>
+</div>
+</div>
+</section>
+<!-- 04 / PROJETOS -->
+<section aria-labelledby="projetos-title" class="section container" id="projetos">
+<div class="section-heading reveal">
+<p class="section-kicker" data-i18n="projects-kicker">03 <span>/</span> PROJETOS</p>
+<h2 data-i18n="projects-title" id="projetos-title">Projetos, experimentos e ideias em construção<span class="text-accent">.</span></h2>
+<p data-i18n="projects-description">Alguns dos projetos que representam minha forma de trabalhar.</p>
+</div>
+<div class="projects-grid">
+<article class="project-card project-featured reveal">
+<div aria-hidden="true" class="project-art art-portfolio">
+<div class="mini-browser"><div class="mini-browser-top"><span></span><span></span><span></span><div class="mini-address">carloswestfal.dev</div></div><div class="mini-browser-main"><div class="mini-kicker"></div><div class="mini-headline" data-i18n="preview-portfolio">Ideias em <em>código.</em></div><div class="mini-lines"><i></i><i></i></div><div class="mini-button"></div></div></div>
+<div class="art-orbit"></div>
+</div>
+<div class="project-info">
+<div class="project-meta"><span class="project-category" data-i18n="project-one-category">PROJETO PESSOAL</span><span class="project-status" data-i18n="project-one-status"><i></i> No ar</span></div>
+<h3 data-i18n="project-one-title">Meu portfólio</h3>
+<p data-i18n="project-one-desc">Um espaço para apresentar minha trajetória e meus projetos, com tema claro/escuro, responsividade e deploy automático.</p>
+<div class="project-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Cloudflare</span></div>
+<div class="project-links"><a data-i18n="project-one-view" href="https://carloswestfal.dev/" rel="noopener noreferrer" target="_blank">Ver projeto ↗</a><a data-i18n="project-one-code" href="https://github.com/carloswestfal/portfolio-dev" rel="noopener noreferrer" target="_blank">Código ↗</a></div>
+</div>
+</article>
+<article class="project-card reveal">
+<div aria-hidden="true" class="project-art art-landing"><div class="landing-wireframe"><div class="landing-nav"><i></i><span></span><span></span><span></span></div><div class="landing-content"><div><b data-i18n="preview-landing">Design que<br/><em>conecta.</em></b><i></i><i></i><span></span></div><div class="landing-picture"><div class="landing-circle"></div></div></div></div></div>
+<div class="project-info">
+<div class="project-meta"><span class="project-category" data-i18n="project-three-category">PRÓXIMOS PROJETOS</span><span class="project-status project-status-muted" data-i18n="project-three-status">Planejamento</span></div>
+<h3 data-i18n="project-three-title">Landing pages</h3>
+<p data-i18n="project-three-desc">Páginas para pequenos negócios, pensadas para apresentar serviços de forma clara, rápida e profissional.</p>
+<div class="project-stack"><span>HTML</span><span>CSS</span><span>UX</span><span>SEO</span></div>
+<span class="project-quiet" data-i18n="project-three-future">Novidades em breve</span>
+</div>
+</article>
+</div>
+</section>
+<!-- 05 / CONTATO -->
+<section aria-labelledby="contato-title" class="section container contact-section" id="contato">
+<div class="contact-card reveal">
+<div aria-hidden="true" class="contact-decoration"></div>
+<p class="section-kicker" data-i18n="contact-kicker">04 <span>/</span> CONTATO</p>
+<h2 data-i18n="contact-title" id="contato-title">Boas ideias merecem <span>ganhar vida.</span></h2>
+<p data-i18n="contact-desc">Atuo com desenvolvimento e estou aberto a conversar sobre landing pages e projetos web para pequenos negócios. Vamos construir algo juntos?</p>
+<div class="contact-actions">
+<a class="button button-primary" data-i18n="contact-email-cta" href="mailto:contato@carloswestfal.dev?subject=Contato%20pelo%20portf%C3%B3lio">Enviar um e-mail <span aria-hidden="true">↗</span></a>
+<a class="button button-outline" data-i18n="contact-github-cta" href="https://github.com/carloswestfal" rel="noopener noreferrer" target="_blank">Ver meu GitHub <span aria-hidden="true">↗</span></a>
+</div>
+<div class="contact-email">
+<span data-i18n="contact-email-label">Meu e-mail</span>
+<a href="mailto:contato@carloswestfal.dev">contato@carloswestfal.dev</a>
+</div>
+</div>
+</section>
 </main>
-
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <p data-i18n="footer-copy">© <span id="year">2026</span> Carlos Westfal · feito com HTML, CSS e JS · deploy na Cloudflare</p>
-    <a class="back-to-top" data-i18n="footer-back" href="#topo">voltar ao topo ↑</a>
-  </div>
+<div class="container footer-inner"><a class="footer-brand" href="#inicio">cw<span>.</span></a><p data-i18n="footer-copy">© <span id="year">2026</span> Carlos Westfal · Feito com código e curiosidade.</p><a class="back-to-top" data-i18n="footer-back" href="#topo">Voltar ao topo ↑</a></div>
 </footer>
 </body>
 </html>
