@@ -221,6 +221,10 @@ h2 { font-size: clamp(2.15rem, 3.55vw, 3.45rem); margin: 0 0 25px; }
 .project-status { color: #45d3a0; display: flex; align-items: center; gap: 6px; font-size: .72rem; font-weight: 650; white-space: nowrap; }
 .project-status i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .project-status-muted { color: var(--faint); }
+.project-status-andamento { color: #f0b429; }
+.project-status-andamento i { animation: andamento 1.6s ease-in-out infinite; }
+@keyframes andamento { 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .project-status-andamento i { animation: none; } }
 .project-info h3 { font-size: 1.4rem; margin: 0 0 12px; }
 .project-info p { color: var(--muted); font-size: .9rem; line-height: 1.7; margin-bottom: 23px; }
 .project-stack { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; margin-bottom: 24px; }
