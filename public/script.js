@@ -103,12 +103,6 @@ const enTranslations = {
   "projects-kicker": "03 <span>/</span> PROJECTS",
   "projects-title": "Projects, experiments and ideas in progress<span class=\"text-accent\">.</span>",
   "projects-description": "A few projects that reflect how I approach my work.",
-  "project-one-category": "PERSONAL PROJECT",
-  "project-one-status": "<i></i> Live",
-  "project-one-title": "My portfolio",
-  "project-one-desc": "A space to share my journey and projects, with light/dark themes, responsive design and automated deployment.",
-  "project-one-view": "View project ↗",
-  "project-one-code": "Source code ↗",
   "project-barb-category": "LANDING PAGE",
   "project-barb-status": "<i></i> Live",
   "project-barb-title": "Ofício Barbershop",
@@ -121,11 +115,6 @@ const enTranslations = {
   "project-menu-desc": "Mobile-first burger shop menu: search, add-ons, bag, delivery fee by neighborhood and change. The order arrives formatted on the shop's WhatsApp.",
   "project-menu-view": "View project ↗",
   "project-menu-code": "Code ↗",
-  "project-stock-category": "IN PRODUCTION",
-  "project-stock-status": "<i></i> In use",
-  "project-stock-title": "Inventory & sales",
-  "project-stock-desc": "Real system for a party supply store: point of sale, cart item holds, stock control, photos and reports.",
-  "project-stock-note": "Internal use · private code",
   "project-marysol-category": "WEBSITE + DASHBOARD",
   "project-marysol-status": "<i></i> In progress",
   "project-marysol-title": "Ótica Mary Sol",
@@ -144,10 +133,16 @@ const enTranslations = {
   "contact-email-cta": "Send an email <span aria-hidden=\"true\">↗</span>",
   "contact-github-cta": "View my GitHub <span aria-hidden=\"true\">↗</span>",
   "contact-email-label": "My email",
+  "contact-whats-label": "WhatsApp",
+  "zap-status": "online · usually replies fast",
+  "zap-oi": "Hi! Great to see you here. Tell me: what do you want to bring to life?",
+  "zap-chip-site": "I need a website",
+  "zap-chip-sistema": "I need a system",
+  "zap-chip-orcamento": "I'd like a quote",
+  "zap-chip-oi": "Just saying hi",
   "footer-copy": "© <span id=\"year\">2026</span> Carlos Westfal · Built with code and curiosity.",
   "footer-back": "Back to top ↑",
   "language-group": "Site language",
-  "preview-portfolio": "Ideas into <em>code.</em>",
   "preview-landing": "Design that<br><em>connects.</em>"
 };
 const originalHtml = new Map();
@@ -230,3 +225,68 @@ try {
   if (saved === 'en' || saved === 'pt-BR') savedLanguage = saved;
 } catch (_) {}
 setLanguage(savedLanguage);
+
+// Contato pelo WhatsApp: mensagens prontas ou texto livre, abrindo a conversa direto com o Carlos.
+(() => {
+  const NUMERO = '5511933982420';
+  const conversa = document.getElementById('zap-conversa');
+  const campo = document.getElementById('zap-texto');
+  if (!conversa || !campo) return;
+  const PRONTAS = {
+    pt: {
+      site: 'Oi, Carlos! Vi seu portfólio e quero um site para o meu negócio.',
+      sistema: 'Oi, Carlos! Vi seu portfólio e quero conversar sobre um sistema.',
+      orcamento: 'Oi, Carlos! Vi seu portfólio e queria um orçamento.',
+      oi: 'Oi, Carlos! Vi seu portfólio e passei para dar um oi.',
+      resposta: 'Abri o WhatsApp para você. É só tocar em enviar!',
+      placeholder: 'Ou escreva sua mensagem…',
+    },
+    en: {
+      site: "Hi Carlos! I saw your portfolio and I need a website for my business.",
+      sistema: "Hi Carlos! I saw your portfolio and I'd like to talk about a system.",
+      orcamento: "Hi Carlos! I saw your portfolio and I'd like a quote.",
+      oi: "Hi Carlos! I saw your portfolio and wanted to say hi.",
+      resposta: 'WhatsApp is open for you. Just tap send!',
+      placeholder: 'Or type your message…',
+    },
+  };
+  const idioma = () => (root.lang === 'en' ? 'en' : 'pt');
+  const hora = () => new Date().toLocaleTimeString(idioma() === 'en' ? 'en-US' : 'pt-BR', { hour: '2-digit', minute: '2-digit' });
+
+  function bolha(texto, classe) {
+    const p = document.createElement('p');
+    p.className = 'zap-msg ' + classe;
+    p.textContent = texto;
+    const t = document.createElement('time');
+    t.textContent = hora();
+    p.append(t);
+    conversa.append(p);
+    conversa.scrollTop = conversa.scrollHeight;
+    return p;
+  }
+
+  function enviar(texto) {
+    texto = texto.trim();
+    if (!texto) { campo.focus(); return; }
+    window.open('https://wa.me/' + NUMERO + '?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+    bolha(texto, 'zap-minha');
+    const digitando = document.createElement('p');
+    digitando.className = 'zap-digitando';
+    digitando.setAttribute('aria-hidden', 'true');
+    digitando.append(document.createElement('i'), document.createElement('i'), document.createElement('i'));
+    conversa.append(digitando);
+    conversa.scrollTop = conversa.scrollHeight;
+    setTimeout(() => { digitando.remove(); bolha(PRONTAS[idioma()].resposta, 'zap-dele'); }, 1400);
+  }
+
+  document.querySelectorAll('[data-zap]').forEach(b =>
+    b.addEventListener('click', () => enviar(PRONTAS[idioma()][b.dataset.zap])));
+  document.getElementById('zap-form').addEventListener('submit', e => {
+    e.preventDefault();
+    enviar(campo.value);
+    campo.value = '';
+  });
+  const placeholder = () => { campo.placeholder = PRONTAS[idioma()].placeholder; };
+  new MutationObserver(placeholder).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  placeholder();
+})();
