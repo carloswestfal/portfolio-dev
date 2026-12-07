@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fornalha Burger — Cardápio e pedidos</title>
+<meta name="description" content="Cardápio digital demonstrativo com carrinho e pedido pelo WhatsApp. Projeto de portfólio de Carlos Westfal.">
+<meta name="theme-color" content="#e2481c">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-bar">Projeto demonstrativo · marca fictícia · <a href="/#projetos">feito por Carlos Westfal ↗</a></div>
+
+<header class="capa">
+  <div class="capa-fundo" aria-hidden="true">🍔</div>
+  <div class="loja">
+    <div class="loja-logo" aria-hidden="true">🔥</div>
+    <div>
+      <h1>Fornalha Burger</h1>
+      <p>Smash burgers na chapa · Centro</p>
+      <div class="loja-info">
+        <span class="status" id="status"></span>
+        <span>⭐ 4,8 (1.2 mil)</span>
+        <span>🛵 30–45 min</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="barra-busca">
+  <input type="search" id="busca" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio" autocomplete="off">
+</div>
+<nav class="abas" id="abas" aria-label="Categorias"></nav>
+
+<main id="cardapio"></main>
+<p class="vazio-busca" id="vazio-busca" hidden>Nada encontrado. Tente outra palavra.</p>
+
+<button class="barra-carrinho" id="abrir-carrinho" type="button" hidden>
+  <span class="qtd" id="bc-qtd">0</span><span>Ver sacola</span><strong id="bc-total">R$ 0,00</strong>
+</button>
+
+<!-- Item -->
+<div class="fundo" id="fundo-item" hidden>
+  <div class="painel" role="dialog" aria-modal="true" aria-labelledby="item-nome">
+    <button class="fechar" type="button" data-fechar aria-label="Fechar">✕</button>
+    <div class="item-arte" id="item-arte"></div>
+    <div class="painel-corpo">
+      <h2 id="item-nome"></h2>
+      <p id="item-desc" class="muted"></p>
+      <div id="item-adicionais"></div>
+      <label class="campo">Alguma observação?
+        <textarea id="item-obs" rows="2" maxlength="140" placeholder="Ex.: sem cebola, ponto da carne…"></textarea>
+      </label>
+    </div>
+    <div class="painel-rodape">
+      <div class="stepper"><button type="button" id="item-menos" aria-label="Menos">−</button><span id="item-qtd">1</span><button type="button" id="item-mais" aria-label="Mais">+</button></div>
+      <button class="btn" type="button" id="item-add">Adicionar <span id="item-total"></span></button>
+    </div>
+  </div>
+</div>
+
+<!-- Sacola -->
+<div class="fundo" id="fundo-carrinho" hidden>
+  <div class="painel" role="dialog" aria-modal="true" aria-labelledby="sacola-titulo">
+    <button class="fechar" type="button" data-fechar aria-label="Fechar">✕</button>
+    <div class="painel-corpo">
+      <h2 id="sacola-titulo">Sua sacola</h2>
+      <ul class="sacola" id="sacola"></ul>
+
+      <h3>Como quer receber?</h3>
+      <div class="segmentos" id="entrega">
+        <button type="button" data-v="entrega" aria-pressed="true">🛵 Entrega</button>
+        <button type="button" data-v="retirada" aria-pressed="false">🏃 Retirar</button>
+      </div>
+      <div id="campos-entrega">
+        <label class="campo">Bairro
+          <select id="bairro"></select>
+        </label>
+        <label class="campo">Endereço
+          <input id="endereco" placeholder="Rua, número, complemento" autocomplete="street-address">
+        </label>
+      </div>
+      <label class="campo">Seu nome
+        <input id="nome" placeholder="Para chamarmos você" autocomplete="name">
+      </label>
+
+      <h3>Pagamento</h3>
+      <div class="segmentos" id="pagamento">
+        <button type="button" data-v="Pix" aria-pressed="true">Pix</button>
+        <button type="button" data-v="Cartão" aria-pressed="false">Cartão</button>
+        <button type="button" data-v="Dinheiro" aria-pressed="false">Dinheiro</button>
+      </div>
+      <label class="campo" id="campo-troco" hidden>Troco para quanto?
+        <input id="troco" inputmode="decimal" placeholder="Ex.: 100">
+      </label>
+
+      <dl class="totais">
+        <dt>Subtotal</dt><dd id="t-sub"></dd>
+        <dt>Entrega</dt><dd id="t-taxa"></dd>
+        <dt class="grande">Total</dt><dd class="grande" id="t-total"></dd>
+      </dl>
+      <p class="erro" id="erro" role="alert"></p>
+    </div>
+    <div class="painel-rodape">
+      <button class="btn btn-zap" type="button" id="enviar">Enviar pedido pelo WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<footer class="rodape">
+  <p><strong>Fornalha Burger</strong> é uma marca fictícia criada para demonstração.</p>
+  <p>Cardápio feito por <a href="/">Carlos Westfal</a> · HTML, CSS e JavaScript puros.</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

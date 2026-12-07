@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ofício Barbearia — Corte clássico, atendimento sem pressa</title>
+<meta name="description" content="Landing page demonstrativa de barbearia com agendamento pelo WhatsApp. Projeto de portfólio de Carlos Westfal.">
+<meta name="theme-color" content="#0e0c0a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-bar">Projeto demonstrativo · marca fictícia · <a href="/#projetos">feito por Carlos Westfal ↗</a></div>
+
+<header class="topo">
+  <a class="logo" href="#inicio"><span class="logo-icone" aria-hidden="true">✂</span> Ofício<small>Barbearia</small></a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#servicos">Serviços</a><a href="#equipe">Equipe</a><a href="#depoimentos">Clientes</a><a href="#local">Onde fica</a>
+  </nav>
+  <a class="btn btn-ouro btn-peq" href="#agendar">Agendar</a>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="hero-texto">
+    <p class="kicker">Desde 2014 · Centro</p>
+    <h1>Corte clássico.<br><em>Atendimento sem pressa.</em></h1>
+    <p class="lead">Navalha quente, toalha no rosto e um café passado na hora. Aqui cada cliente tem o tempo que precisa para sair do jeito que entrou querendo.</p>
+    <div class="acoes">
+      <a class="btn btn-ouro" href="#agendar">Agendar horário</a>
+      <a class="btn btn-linha" href="#servicos">Ver serviços</a>
+    </div>
+    <dl class="numeros">
+      <div><dt data-conta="12">0</dt><dd>anos de casa</dd></div>
+      <div><dt data-conta="4.9" data-dec="1">0</dt><dd>nota no Google</dd></div>
+      <div><dt data-conta="18000" data-mais>0</dt><dd>cortes feitos</dd></div>
+    </dl>
+  </div>
+  <div class="hero-arte" aria-hidden="true">
+    <div class="poste"><span></span></div>
+    <div class="selo"><span>Ofício</span><b>EST. 2014</b><span>Barbearia</span></div>
+  </div>
+</section>
+
+<div class="faixa" aria-hidden="true"><div>
+  <span>Corte</span>✦<span>Barba</span>✦<span>Navalha</span>✦<span>Sobrancelha</span>✦<span>Pigmentação</span>✦<span>Corte</span>✦<span>Barba</span>✦<span>Navalha</span>✦<span>Sobrancelha</span>✦<span>Pigmentação</span>✦
+</div></div>
+
+<section class="secao" id="servicos">
+  <p class="kicker">Serviços</p>
+  <h2>O que fazemos <em>bem feito.</em></h2>
+  <div class="servicos" id="lista-servicos"></div>
+</section>
+
+<section class="secao secao-escura" id="equipe">
+  <p class="kicker">Equipe</p>
+  <h2>Mãos de <em>quem entende.</em></h2>
+  <div class="equipe">
+    <article><div class="avatar">RM</div><h3>Rafael Moreira</h3><p>Fundador · especialista em navalha</p></article>
+    <article><div class="avatar">TS</div><h3>Thiago Souza</h3><p>Degradês e cortes modernos</p></article>
+    <article><div class="avatar">LA</div><h3>Lucas Almeida</h3><p>Barba desenhada e pigmentação</p></article>
+  </div>
+</section>
+
+<section class="secao" id="agendar">
+  <p class="kicker">Agendamento</p>
+  <h2>Escolha, toque <em>e pronto.</em></h2>
+  <p class="lead estreito">Monte seu horário em três passos. A confirmação chega pelo WhatsApp, sem cadastro e sem aplicativo.</p>
+  <div class="agenda">
+    <div class="passo">
+      <h3><span>1</span> Serviço</h3>
+      <div class="opcoes" id="ag-servico"></div>
+    </div>
+    <div class="passo">
+      <h3><span>2</span> Profissional</h3>
+      <div class="opcoes" id="ag-barbeiro"></div>
+    </div>
+    <div class="passo">
+      <h3><span>3</span> Dia e horário</h3>
+      <div class="dias" id="ag-dia"></div>
+      <div class="horas" id="ag-hora"></div>
+    </div>
+    <div class="resumo" id="ag-resumo">
+      <p class="resumo-vazio">Escolha o serviço, o profissional e o horário.</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao secao-escura" id="depoimentos">
+  <p class="kicker">Clientes</p>
+  <h2>Quem senta na cadeira <em>volta.</em></h2>
+  <div class="depoimentos">
+    <blockquote><p>“Melhor barba que já fiz. O Rafael tem paciência de artesão e o café é ótimo.”</p><cite>— Marcelo, cliente há 6 anos</cite></blockquote>
+    <blockquote><p>“Agendei pelo celular em um minuto, cheguei e já fui atendido. Pontualidade rara.”</p><cite>— Diego, cliente desde 2023</cite></blockquote>
+    <blockquote><p>“Levo meu filho desde os 8 anos. Ambiente de respeito e corte impecável.”</p><cite>— Paulo, pai do Enzo</cite></blockquote>
+  </div>
+</section>
+
+<section class="secao local" id="local">
+  <div>
+    <p class="kicker">Onde fica</p>
+    <h2>Passa <em>aqui.</em></h2>
+    <p class="endereco">Rua das Palmeiras, 128 · Centro<br>Estacionamento conveniado na esquina</p>
+    <table class="horario">
+      <tr><th>Terça a sexta</th><td>9h às 20h</td></tr>
+      <tr><th>Sábado</th><td>8h às 18h</td></tr>
+      <tr><th>Domingo e segunda</th><td>Fechado</td></tr>
+    </table>
+  </div>
+  <div class="mapa" aria-hidden="true"><span class="pino">✂</span></div>
+</section>
+</main>
+
+<footer class="rodape">
+  <p><strong>Ofício Barbearia</strong> é uma marca fictícia criada para demonstração.</p>
+  <p>Página feita por <a href="/">Carlos Westfal</a> · HTML, CSS e JavaScript puros.</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
