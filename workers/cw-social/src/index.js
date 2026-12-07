@@ -45,11 +45,18 @@ async function isAdmin(request, env) {
 
 /* ---------- token ---------- */
 
+async function fingerprint(value) {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
+  return [...new Uint8Array(hash)].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
 export async function getToken(env, fetchImpl = fetch) {
+  if (!env.IG_ACCESS_TOKEN) throw new Error('IG_ACCESS_TOKEN não configurado');
+  // Se o segredo foi trocado no painel, recomeça a partir do token novo.
+  const source = await fingerprint(env.IG_ACCESS_TOKEN);
   let state = await env.SOCIAL.get('state:token', 'json');
-  if (!state) {
-    if (!env.IG_ACCESS_TOKEN) throw new Error('IG_ACCESS_TOKEN não configurado');
-    state = { token: env.IG_ACCESS_TOKEN, expiresAt: null, lastAttempt: 0 };
+  if (!state || state.source !== source) {
+    state = { token: env.IG_ACCESS_TOKEN, expiresAt: null, lastAttempt: 0, source };
   }
   const now = Date.now();
   const needsRefresh = !state.expiresAt || state.expiresAt - now < REFRESH_WHEN_DAYS_LEFT * DAY;
@@ -57,7 +64,7 @@ export async function getToken(env, fetchImpl = fetch) {
     state.lastAttempt = now;
     try {
       const fresh = await refreshToken(state.token, fetchImpl);
-      state = { ...fresh, lastAttempt: now };
+      state = { ...fresh, lastAttempt: now, source };
       console.log('token renovado, vence em', new Date(state.expiresAt).toISOString());
     } catch (err) {
       console.warn(err.message);
@@ -74,6 +81,30 @@ async function getIgId(env, client) {
     await env.SOCIAL.put('state:ig_user_id', id);
   }
   return id;
+}
+
+/* ---------- checagem da conta (uma vez por dia, guardada em state:health) ---------- */
+
+export async function checkHealth(env, { now = Date.now(), fetchImpl = fetch } = {}) {
+  const last = await env.SOCIAL.get('state:health', 'json');
+  if (last?.ok && now - Date.parse(last.checked_at) < DAY) return last;
+  let health;
+  try {
+    const client = createClient({ token: await getToken(env, fetchImpl), version: env.GRAPH_VERSION, fetchImpl });
+    const me = await client.me();
+    await env.SOCIAL.put('state:ig_user_id', String(me.user_id));
+    const token = await env.SOCIAL.get('state:token', 'json');
+    health = {
+      ok: true, username: me.username, account_type: me.account_type,
+      followers: me.followers_count, media: me.media_count,
+      token_expires_at: token?.expiresAt ? new Date(token.expiresAt).toISOString() : null
+    };
+  } catch (err) {
+    health = { ok: false, error: err.message };
+  }
+  health.checked_at = new Date(now).toISOString();
+  await env.SOCIAL.put('state:health', JSON.stringify(health));
+  return health;
 }
 
 /* ---------- ciclo agendado ---------- */
@@ -216,8 +247,9 @@ export default {
     }
   },
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(
-      runCycle(env).then(r => console.log('ciclo', JSON.stringify(r)))
-    );
+    ctx.waitUntil((async () => {
+      console.log('conta', JSON.stringify(await checkHealth(env)));
+      console.log('ciclo', JSON.stringify(await runCycle(env)));
+    })());
   }
 };

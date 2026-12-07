@@ -9,7 +9,7 @@
     { "binding": "SOCIAL", "id": "c2a3b20320194437bd8d9d6f4e831860" }
   ],
   "vars": {
-    "GRAPH_VERSION": "v24.0"
+    "GRAPH_VERSION": "v27.0"
   },
   "observability": { "enabled": true }
   // Segredos (não ficam no código): IG_ACCESS_TOKEN e ADMIN_TOKEN, via "wrangler secret put".

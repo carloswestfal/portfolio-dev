@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { runCycle, getToken } from '../src/index.js';
+import worker, { runCycle, getToken, checkHealth } from '../src/index.js';
 import { validatePost } from '../src/posts.js';
 
 /* KV em memória com a mesma interface usada pelo Worker */
@@ -36,7 +36,7 @@ function fakeInstagram({ statuses = ['FINISHED'] } = {}) {
   return { calls, fetchImpl };
 }
 
-const env = () => ({ SOCIAL: fakeKV(), IG_ACCESS_TOKEN: 'tok', ADMIN_TOKEN: 'segredo', GRAPH_VERSION: 'v24.0' });
+const env = () => ({ SOCIAL: fakeKV(), IG_ACCESS_TOKEN: 'tok', ADMIN_TOKEN: 'segredo', GRAPH_VERSION: 'v27.0' });
 const req = (path, { method = 'GET', body, token = 'segredo', type = 'application/json' } = {}) =>
   new Request(`https://cw-social.test${path}`, {
     method,
@@ -82,7 +82,7 @@ test('rascunho não é publicado; aprovado no horário é', async () => {
   assert.equal(saved.status, 'published');
   assert.equal(saved.permalink, 'https://www.instagram.com/p/abc/');
 
-  const containerCall = ig.calls.find(c => c.path === '/v24.0/1789/media');
+  const containerCall = ig.calls.find(c => c.path === '/v27.0/1789/media');
   assert.equal(containerCall.body.image_url, 'https://x.test/a.jpg');
   assert.equal(containerCall.body.caption, 'Olá #dev');
   assert.equal((await runCycle(e, { now, fetchImpl: ig.fetchImpl })).checked, 0, 'não publica duas vezes');
@@ -145,4 +145,27 @@ test('upload de mídia aceita só JPEG/MP4 e serve publicamente', async () => {
   const res = await worker.fetch(req(new URL(up.url).pathname, { token: '' }), e);
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('content-type'), 'image/jpeg');
+});
+
+test('troca do segredo faz o Worker usar o token novo', async () => {
+  const e = env();
+  const ig = fakeInstagram();
+  await getToken(e, ig.fetchImpl);
+  const failing = async () => new Response('{}', { status: 400 });
+  e.IG_ACCESS_TOKEN = 'outro-token';
+  assert.equal(await getToken(e, failing), 'outro-token');
+});
+
+test('checagem da conta guarda o resultado e não repete no mesmo dia', async () => {
+  const e = env();
+  const ig = fakeInstagram();
+  const h = await checkHealth(e, { fetchImpl: ig.fetchImpl });
+  assert.equal(h.ok, true);
+  assert.equal(h.username, 'carloswestfal.dev');
+  const calls = ig.calls.length;
+  await checkHealth(e, { fetchImpl: ig.fetchImpl });
+  assert.equal(ig.calls.length, calls);
+  const bad = await checkHealth(env(), { fetchImpl: async () => new Response(JSON.stringify({ error: { message: 'Invalid OAuth access token' } }), { status: 400 }) });
+  assert.equal(bad.ok, false);
+  assert.match(bad.error, /Invalid OAuth/);
 });
