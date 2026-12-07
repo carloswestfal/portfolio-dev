@@ -5,8 +5,8 @@
   // Roda a cada 15 minutos: renova o token quando precisa e publica os posts aprovados que já chegaram no horário.
   "triggers": { "crons": ["*/15 * * * *"] },
   "kv_namespaces": [
-    // Preencha o id depois de criar o namespace (veja o README).
-    { "binding": "SOCIAL", "id": "PREENCHER_COM_ID_DO_KV" }
+    // Namespace criado na conta da Cloudflare.
+    { "binding": "SOCIAL", "id": "c2a3b20320194437bd8d9d6f4e831860" }
   ],
   "vars": {
     "GRAPH_VERSION": "v24.0"
