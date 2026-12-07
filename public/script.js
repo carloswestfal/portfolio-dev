@@ -140,6 +140,8 @@ const enTranslations = {
   "zap-chip-sistema": "I need a system",
   "zap-chip-orcamento": "I'd like a quote",
   "zap-chip-oi": "Just saying hi",
+  "recado-abrir": "Rather not open WhatsApp? <b>Leave a message here</b>",
+  "recado-enviar": "Send message",
   "footer-copy": "© <span id=\"year\">2026</span> Carlos Westfal · Built with code and curiosity.",
   "footer-back": "Back to top ↑",
   "language-group": "Site language",
@@ -289,4 +291,60 @@ setLanguage(savedLanguage);
   const placeholder = () => { campo.placeholder = PRONTAS[idioma()].placeholder; };
   new MutationObserver(placeholder).observe(root, { attributes: true, attributeFilter: ['lang'] });
   placeholder();
+
+  // Recado sem abrir o WhatsApp: vai para o servidor, que avisa o Carlos no Telegram.
+  const form = document.getElementById('recado-form');
+  const abrir = document.getElementById('recado-abrir');
+  const ROT = {
+    pt: { nome: 'Seu nome', contato: 'WhatsApp ou e-mail para eu te responder', mensagem: 'Sua mensagem',
+          ok: 'Recado entregue! Já recebi aqui no celular e te respondo em breve.', muitos: 'Calma aí, muitos recados seguidos. Tenta de novo em um minuto.',
+          erro: 'Não consegui entregar agora. Tenta pelo WhatsApp ou e-mail ali embaixo?', enviando: 'Enviando…' },
+    en: { nome: 'Your name', contato: 'WhatsApp or e-mail so I can reply', mensagem: 'Your message',
+          ok: "Message delivered! It's already on my phone and I'll reply soon.", muitos: 'Too many messages in a row. Try again in a minute.',
+          erro: "Couldn't deliver it right now. Try WhatsApp or e-mail below?", enviando: 'Sending…' },
+  };
+  const campos = { nome: 'recado-nome', contato: 'recado-contato', mensagem: 'recado-mensagem' };
+  const rotulos = () => {
+    for (const [k, id] of Object.entries(campos)) {
+      const el = document.getElementById(id);
+      el.placeholder = ROT[idioma()][k];
+      el.setAttribute('aria-label', ROT[idioma()][k]);
+    }
+  };
+  new MutationObserver(rotulos).observe(root, { attributes: true, attributeFilter: ['lang'] });
+  rotulos();
+
+  abrir.addEventListener('click', () => {
+    form.hidden = !form.hidden;
+    abrir.setAttribute('aria-expanded', String(!form.hidden));
+    if (!form.hidden) document.getElementById('recado-nome').focus();
+  });
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const val = id => document.getElementById(id).value.trim();
+    const botao = form.querySelector('[type=submit]');
+    const textoBotao = botao.innerHTML;
+    botao.disabled = true;
+    botao.textContent = ROT[idioma()].enviando;
+    let chave = 'erro';
+    try {
+      const r = await fetch('/api/recado', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ nome: val('recado-nome'), contato: val('recado-contato'),
+          mensagem: val('recado-mensagem'), site: val('recado-site'), idioma: idioma() }),
+      });
+      chave = r.ok ? 'ok' : r.status === 429 ? 'muitos' : 'erro';
+    } catch (_) {}
+    botao.disabled = false;
+    botao.innerHTML = textoBotao;
+    if (chave === 'ok') {
+      bolha(val('recado-mensagem'), 'zap-minha');
+      form.reset();
+      form.hidden = true;
+      abrir.setAttribute('aria-expanded', 'false');
+    }
+    bolha(ROT[idioma()][chave], 'zap-dele');
+  });
 })();

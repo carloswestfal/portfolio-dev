@@ -1,7 +1,14 @@
 {
   "name": "portfolio-dev",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-10-10",
   "assets": {
-    "directory": "./public"
-  }
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // No máximo 3 recados por minuto por IP.
+  "ratelimits": [
+    { "name": "LIMITE", "namespace_id": "1001", "simple": { "limit": 3, "period": 60 } }
+  ]
 }

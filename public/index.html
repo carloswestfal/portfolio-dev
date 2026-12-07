@@ -204,6 +204,14 @@
 <input aria-label="Escreva sua mensagem" autocomplete="off" id="zap-texto" maxlength="500" placeholder="Ou escreva sua mensagem…">
 <button aria-label="Enviar no WhatsApp" type="submit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20.5 21 12 3 3.5l2.5 8.5L3 20.5Zm2.5-8.5H13"/></svg></button>
 </form>
+<button class="zap-recado-abrir" data-i18n="recado-abrir" id="recado-abrir" type="button" aria-expanded="false" aria-controls="recado-form">Prefere não abrir o WhatsApp? <b>Deixe um recado aqui</b></button>
+<form class="zap-recado" hidden id="recado-form">
+<input autocomplete="name" id="recado-nome" maxlength="80" required>
+<input autocomplete="tel" id="recado-contato" maxlength="120" required>
+<textarea id="recado-mensagem" maxlength="1000" required rows="3"></textarea>
+<div aria-hidden="true" class="zap-isca"><input autocomplete="off" id="recado-site" tabindex="-1"></div>
+<button class="zap-recado-enviar" data-i18n="recado-enviar" type="submit">Enviar recado</button>
+</form>
 </div>
 <div class="contact-email">
 <span data-i18n="contact-email-label">Meu e-mail</span>
