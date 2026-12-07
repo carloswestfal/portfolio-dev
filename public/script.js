@@ -3,110 +3,66 @@
 const root = document.documentElement;
 const themeToggle = document.querySelector('#theme-toggle');
 const themeIcon = document.querySelector('#theme-icon');
+const menuToggle = document.querySelector('#menu-toggle');
+const siteNav = document.querySelector('#site-nav');
+const year = document.querySelector('#year');
 
-/* TEMA */
 function setTheme(theme) {
   const isDark = theme === 'dark';
-  const en = root.lang === 'en';
   root.dataset.theme = isDark ? 'dark' : 'light';
   themeIcon.textContent = isDark ? '☀' : '☾';
-  themeToggle.setAttribute('aria-label', isDark
-    ? (en ? 'Switch to light theme' : 'Ativar tema claro')
-    : (en ? 'Switch to dark theme' : 'Ativar tema escuro'));
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#0b0f14' : '#ffffff');
+  themeToggle.setAttribute('aria-label', isDark ? (root.lang === 'en' ? 'Switch to light theme' : 'Ativar tema claro') : (root.lang === 'en' ? 'Switch to dark theme' : 'Ativar tema escuro'));
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', isDark ? '#080e1a' : '#f6f9ff');
 }
 
 setTheme(root.dataset.theme);
+
 themeToggle.addEventListener('click', () => {
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
   setTheme(next);
   try { localStorage.setItem('cw-theme', next); } catch (_) { /* O site funciona mesmo sem armazenamento */ }
 });
 
-/* ABA ATIVA conforme a seção visível */
-const tabs = document.querySelectorAll('.repo-tabs a');
-const sections = [...tabs].map(tab => document.querySelector(tab.getAttribute('href'))).filter(Boolean);
-
-function markTab(id) {
-  tabs.forEach(tab => {
-    const active = tab.getAttribute('href') === `#${id}`;
-    tab.classList.toggle('is-active', active);
-    if (active) tab.setAttribute('aria-current', 'location');
-    else tab.removeAttribute('aria-current');
-  });
+function setMenuOpen(open) {
+  siteNav.classList.toggle('is-open', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+  menuToggle.setAttribute('aria-label', open ? (root.lang === 'en' ? 'Close menu' : 'Fechar menu') : (root.lang === 'en' ? 'Open menu' : 'Abrir menu'));
 }
 
-function updateActiveTab() {
-  const offset = 140;
-  let current = 'readme';
-  sections.forEach(section => {
-    if (section.id !== 'readme' && section.getBoundingClientRect().top - offset <= 0) current = section.id;
-  });
-  // No fim da página a última seção fica ativa, mesmo que seja curta.
-  if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-    current = sections[sections.length - 1].id;
+menuToggle.addEventListener('click', () => setMenuOpen(!siteNav.classList.contains('is-open')));
+siteNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenuOpen(false)));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && siteNav.classList.contains('is-open')) {
+    setMenuOpen(false);
+    menuToggle.focus();
   }
-  markTab(current);
-}
-
-let ticking = false;
-window.addEventListener('scroll', () => {
-  if (ticking) return;
-  ticking = true;
-  requestAnimationFrame(() => { updateActiveTab(); ticking = false; });
-}, { passive: true });
-updateActiveTab();
-
-/* ÚLTIMO COMMIT — busca na API pública do GitHub; se falhar, mantém o link para o histórico */
-const commitMessage = document.querySelector('#commit-message');
-const commitSha = document.querySelector('#commit-sha');
-const commitDate = document.querySelector('#commit-date');
-let lastCommit = null;
-
-function relativeDate(date) {
-  const en = root.lang === 'en';
-  const rtf = new Intl.RelativeTimeFormat(en ? 'en' : 'pt-BR', { numeric: 'auto' });
-  const seconds = (date.getTime() - Date.now()) / 1000;
-  const units = [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]];
-  for (const [unit, size] of units) {
-    if (Math.abs(seconds) >= size) return rtf.format(Math.round(seconds / size), unit);
+});
+document.addEventListener('click', event => {
+  if (siteNav.classList.contains('is-open') && !siteNav.contains(event.target) && !menuToggle.contains(event.target)) {
+    setMenuOpen(false);
   }
-  return en ? 'just now' : 'agora mesmo';
+});
+window.matchMedia('(min-width: 821px)').addEventListener('change', event => {
+  if (event.matches) setMenuOpen(false);
+});
+
+year.textContent = String(new Date().getFullYear());
+
+/* Reveal discreto. Conteúdo permanece visível se JavaScript ou IntersectionObserver falharem. */
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if ('IntersectionObserver' in window && !reducedMotion) {
+  const elements = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries, currentObserver) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      currentObserver.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -55px 0px', threshold: 0.06 });
+  elements.forEach(el => observer.observe(el));
+  root.classList.add('reveal-ready');
 }
 
-function renderCommit() {
-  if (!lastCommit) return;
-  commitMessage.textContent = lastCommit.message;
-  commitMessage.href = lastCommit.url;
-  commitSha.textContent = lastCommit.sha;
-  commitDate.dateTime = lastCommit.date.toISOString();
-  commitDate.textContent = relativeDate(lastCommit.date);
-}
-
-fetch('https://api.github.com/repos/carloswestfal/portfolio-dev/commits?per_page=1', {
-  headers: { Accept: 'application/vnd.github+json' }
-})
-  .then(response => (response.ok ? response.json() : Promise.reject(response.status)))
-  .then(([commit]) => {
-    if (!commit) return;
-    lastCommit = {
-      message: commit.commit.message.split('\n')[0],
-      sha: commit.sha.slice(0, 7),
-      url: commit.html_url,
-      date: new Date(commit.commit.author.date)
-    };
-    // O texto deixa de ser traduzível: passa a ser o commit real.
-    commitMessage.removeAttribute('data-i18n');
-    renderCommit();
-  })
-  .catch(() => { /* sem rede ou limite da API: o link para o histórico continua visível */ });
-
-/* ANO NO RODAPÉ */
-function updateYear() {
-  const year = document.querySelector('#year');
-  if (year) year.textContent = String(new Date().getFullYear());
-}
-updateYear();
 
 /* PORTUGUÊS / INGLÊS
    As versões PT-BR originais estão no HTML.
@@ -115,60 +71,67 @@ updateYear();
 const enTranslations = {
   "skip": "Skip to content",
   "brand-aria": "Carlos Westfal, home",
-  "badge-public": "Public",
+  "nav-about": "About",
+  "nav-skills": "Tech stack",
+  "nav-projects": "Projects",
+  "nav-contact": "Contact",
+  "header-cta": "Let’s talk <span aria-hidden=\"true\">↗</span>",
   "theme-tooltip": "Change theme",
-  "tabs-aria": "Sections",
-  "tab-readme": "README",
-  "tab-about": "About",
-  "tab-stack": "Stack",
-  "tab-projects": "Projects",
-  "tab-contact": "Contact",
-  "branch-meta": "<strong>2</strong> projects · <strong>1</strong> in production",
-  "code-button": "Code",
-  "commit-fallback": "View commit history",
-  "file-readme": "introduction",
-  "file-about": "who I am and what I do",
-  "file-stack": "technologies I use",
-  "file-projects": "what I’m building",
-  "file-contact": "how to reach me",
-  "hero-tagline": "Back-end developer · technical support · web",
-  "shield-status": "open to projects",
+  "hero-eyebrow": "<span class=\"eyebrow-dot\" aria-hidden=\"true\"></span> BACK-END, WEB & DIGITAL SOLUTIONS",
+  "hero-title": "Turning ideas into <span class=\"text-accent\">digital solutions.</span>",
   "hero-lead": "Hi, I’m <strong>Carlos Westfal</strong>. I work in technical support and back-end development, combining logic, organization and creativity to solve real-world problems.",
+  "hero-projects": "Explore projects <span aria-hidden=\"true\">↗</span>",
+  "hero-github": "My GitHub <span aria-hidden=\"true\">↗</span>",
+  "hero-footnote": "<span class=\"line\" aria-hidden=\"true\"></span> Real projects. Code that ships.",
   "terminal-label": "Illustrative terminal showing my profile and technologies",
-  "terminal-status": "On branch <span class=\"t-green\">main</span> — open to new projects",
-  "about-title": "About",
+  "terminal-bottom": "<span class=\"status-light\" aria-hidden=\"true\"></span> Always building something new <span>01 / 03</span>",
+  "about-kicker": "01 <span>/</span> ABOUT ME",
+  "about-title": "Curious to learn. <span class=\"text-accent\">Driven to build.</span>",
   "about-one": "I have a technical degree in Systems Development and professional experience in technical support and back-end development. My day-to-day work involves investigating issues, working with data and improving solutions.",
   "about-two": "I also build my own web projects, with a focus on clean organization, accessibility and performance.",
-  "about-item-one": "<code>support</code> investigating and solving problems",
-  "about-item-two": "<code>back-end</code> PHP, PostgreSQL and data",
-  "about-item-three": "<code>web</code> fast, accessible and responsive pages",
-  "projects-title": "Projects",
-  "project-one-status": "Live",
-  "project-one-desc": "This portfolio: light/dark theme, PT/EN, responsive and automatically deployed on Cloudflare.",
-  "project-one-view": "view site ↗",
-  "project-two-status": "Planning",
-  "project-two-desc": "Web pages for small businesses, designed to showcase their services clearly, quickly and professionally.",
-  "project-two-future": "coming soon",
-  "contact-title": "Contact",
-  "contact-desc": "I’m open to discussing landing pages and web projects for small businesses. Shall we build something together?",
-  "contact-comment": "# the fastest way to reach me",
-  "contact-email-cta": "Send an email ↗",
-  "contact-github-cta": "View my GitHub ↗",
-  "aside-title": "About",
-  "aside-desc": "Back-end and web developer. Real projects, clean code and digital solutions.",
-  "aside-status": "Open to new projects",
-  "aside-languages": "Languages",
-  "footer-copy": "© <span id=\"year\">2026</span> Carlos Westfal · built with HTML, CSS & JS · deployed on Cloudflare",
-  "footer-back": "back to top ↑",
-  "language-group": "Site language"
+  "about-highlight-one": "Hands-on experience",
+  "about-highlight-one-detail": "Support, back-end & data",
+  "about-highlight-two": "Web projects",
+  "about-highlight-two-detail": "Fast, accessible and responsive",
+  "skills-kicker": "02 <span>/</span> TECHNOLOGIES",
+  "skills-title": "Tools that are part of my journey<span class=\"text-accent\">.</span>",
+  "skills-description": "Technologies I use at work and in my projects.",
+  "skills-professional": "Development & data",
+  "skills-professional-description": "Professional experience & projects",
+  "skills-learning": "Web & front-end",
+  "skills-learning-description": "Fast, accessible interfaces",
+  "projects-kicker": "03 <span>/</span> PROJECTS",
+  "projects-title": "Projects, experiments and ideas in progress<span class=\"text-accent\">.</span>",
+  "projects-description": "A few projects that reflect how I approach my work.",
+  "project-one-category": "PERSONAL PROJECT",
+  "project-one-status": "<i></i> Live",
+  "project-one-title": "My portfolio",
+  "project-one-desc": "A space to share my journey and projects, with light/dark themes, responsive design and automated deployment.",
+  "project-one-view": "View project ↗",
+  "project-one-code": "Source code ↗",
+  "project-three-category": "UPCOMING PROJECTS",
+  "project-three-status": "Planning",
+  "project-three-title": "Landing pages",
+  "project-three-desc": "Web pages for small businesses, designed to showcase their services clearly, quickly and professionally.",
+  "project-three-future": "More coming soon",
+  "contact-kicker": "04 <span>/</span> CONTACT",
+  "contact-title": "Great ideas deserve to <span>come to life.</span>",
+  "contact-desc": "I work in software development and I’m open to discussing landing pages and web projects for small businesses. Have a project in mind?",
+  "contact-email-cta": "Send an email <span aria-hidden=\"true\">↗</span>",
+  "contact-github-cta": "View my GitHub <span aria-hidden=\"true\">↗</span>",
+  "contact-email-label": "My email",
+  "footer-copy": "© <span id=\"year\">2026</span> Carlos Westfal · Built with code and curiosity.",
+  "footer-back": "Back to top ↑",
+  "language-group": "Site language",
+  "preview-portfolio": "Ideas into <em>code.</em>",
+  "preview-landing": "Design that<br><em>connects.</em>"
 };
-
-const translatables = document.querySelectorAll('[data-i18n]');
-const accessibleTranslatables = document.querySelectorAll('[data-i18n-aria]');
-const titleTranslatables = document.querySelectorAll('[data-i18n-title]');
 const originalHtml = new Map();
 const originalAria = new Map();
 const originalTitles = new Map();
+const translatables = document.querySelectorAll('[data-i18n]');
+const accessibleTranslatables = document.querySelectorAll('[data-i18n-aria]');
+const titleTranslatables = document.querySelectorAll('[data-i18n-title]');
 translatables.forEach(el => originalHtml.set(el, el.innerHTML));
 accessibleTranslatables.forEach(el => originalAria.set(el, el.getAttribute('aria-label')));
 titleTranslatables.forEach(el => originalTitles.set(el, el.getAttribute('title')));
@@ -185,18 +148,20 @@ function setLanguage(language) {
   const isEnglish = language === 'en';
   const nextLanguage = isEnglish ? 'en' : 'pt-BR';
   root.lang = nextLanguage;
+  root.dataset.language = nextLanguage;
 
   translatables.forEach(el => {
-    // O commit real, quando carregado, não é traduzido.
-    if (!el.hasAttribute('data-i18n')) return;
-    // Só HTML escrito neste próprio script é inserido aqui.
-    el.innerHTML = isEnglish ? enTranslations[el.dataset.i18n] : originalHtml.get(el);
+    const key = el.dataset.i18n;
+    // Only HTML authored inside this local script is inserted here.
+    el.innerHTML = isEnglish ? enTranslations[key] : originalHtml.get(el);
   });
   accessibleTranslatables.forEach(el => {
-    el.setAttribute('aria-label', isEnglish ? enTranslations[el.dataset.i18nAria] : originalAria.get(el));
+    const key = el.dataset.i18nAria;
+    el.setAttribute('aria-label', isEnglish ? enTranslations[key] : originalAria.get(el));
   });
   titleTranslatables.forEach(el => {
-    el.setAttribute('title', isEnglish ? enTranslations[el.dataset.i18nTitle] : originalTitles.get(el));
+    const key = el.dataset.i18nTitle;
+    el.setAttribute('title', isEnglish ? enTranslations[key] : originalTitles.get(el));
   });
 
   languageButtons.forEach(button => {
@@ -205,7 +170,9 @@ function setLanguage(language) {
     button.classList.toggle('is-active', active);
   });
 
-  document.title = isEnglish ? 'Carlos Westfal — Back-end & Web Developer' : defaultMeta.title;
+  document.title = isEnglish
+    ? 'Carlos Westfal — Back-end & Web Developer'
+    : defaultMeta.title;
   const desc = document.querySelector('meta[name="description"]');
   const ogTitle = document.querySelector('meta[property="og:title"]');
   const ogDesc = document.querySelector('meta[property="og:description"]');
@@ -219,9 +186,11 @@ function setLanguage(language) {
     : defaultMeta.ogDescription;
   if (ogLocale) ogLocale.content = isEnglish ? 'en_US' : 'pt_BR';
 
+  // Labels of the theme and mobile-menu buttons also follow the chosen language.
   setTheme(root.dataset.theme);
-  renderCommit();
-  updateYear();
+  setMenuOpen(siteNav.classList.contains('is-open'));
+  // The year span is rebuilt when translating the footer.
+  document.querySelector('#year').textContent = String(new Date().getFullYear());
 }
 
 languageButtons.forEach(button => {
