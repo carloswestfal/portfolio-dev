@@ -169,3 +169,10 @@ test('checagem da conta guarda o resultado e não repete no mesmo dia', async ()
   assert.equal(bad.ok, false);
   assert.match(bad.error, /Invalid OAuth/);
 });
+
+test('token colado com espaços e aspas é limpo', async () => {
+  const e = env();
+  e.IG_ACCESS_TOKEN = '  "tok"\n';
+  const failing = async () => new Response('{}', { status: 400 });
+  assert.equal(await getToken(e, failing), 'tok');
+});

@@ -45,18 +45,22 @@ async function isAdmin(request, env) {
 
 /* ---------- token ---------- */
 
+/* Tira espaços, quebras de linha e aspas que costumam vir junto ao colar o token. */
+export const cleanToken = value => (value || '').trim().replace(/^["']|["']$/g, '').trim();
+
 async function fingerprint(value) {
   const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(value));
   return [...new Uint8Array(hash)].slice(0, 8).map(b => b.toString(16).padStart(2, '0')).join('');
 }
 
 export async function getToken(env, fetchImpl = fetch) {
-  if (!env.IG_ACCESS_TOKEN) throw new Error('IG_ACCESS_TOKEN não configurado');
+  const secret = cleanToken(env.IG_ACCESS_TOKEN);
+  if (!secret) throw new Error('IG_ACCESS_TOKEN não configurado');
   // Se o segredo foi trocado no painel, recomeça a partir do token novo.
-  const source = await fingerprint(env.IG_ACCESS_TOKEN);
+  const source = await fingerprint(secret);
   let state = await env.SOCIAL.get('state:token', 'json');
   if (!state || state.source !== source) {
-    state = { token: env.IG_ACCESS_TOKEN, expiresAt: null, lastAttempt: 0, source };
+    state = { token: secret, expiresAt: null, lastAttempt: 0, source };
   }
   const now = Date.now();
   const needsRefresh = !state.expiresAt || state.expiresAt - now < REFRESH_WHEN_DAYS_LEFT * DAY;
@@ -100,7 +104,12 @@ export async function checkHealth(env, { now = Date.now(), fetchImpl = fetch } =
       token_expires_at: token?.expiresAt ? new Date(token.expiresAt).toISOString() : null
     };
   } catch (err) {
-    health = { ok: false, error: err.message };
+    const t = cleanToken(env.IG_ACCESS_TOKEN);
+    // Só o início e o tamanho: mostram o tipo do token sem revelar o valor.
+    health = {
+      ok: false, error: err.message,
+      token_hint: { starts_with: t.slice(0, 4), length: t.length, had_extra_chars: t !== (env.IG_ACCESS_TOKEN || '') }
+    };
   }
   health.checked_at = new Date(now).toISOString();
   await env.SOCIAL.put('state:health', JSON.stringify(health));
