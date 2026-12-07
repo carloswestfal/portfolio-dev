@@ -435,3 +435,15 @@ h2 { font-size: clamp(2.15rem, 3.55vw, 3.45rem); margin: 0 0 25px; }
 .zap-escrever svg { width: 20px; height: 20px; fill: none; stroke: #062b16; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
 .contact-email a + span { margin-top: 10px; }
 @media (prefers-reduced-motion: reduce) { .zap *, .zap { animation: none !important; } }
+
+.zap-recado-abrir { display: block; width: 100%; padding: 0 16px 14px; border: 0; background: none; cursor: pointer; font: inherit; font-size: .82rem; color: var(--muted); text-align: center; }
+.zap-recado-abrir b { color: var(--text); text-decoration: underline; text-decoration-color: var(--zap); text-underline-offset: 3px; }
+.zap-recado-abrir:hover b { color: var(--zap); }
+.zap-recado { display: grid; gap: 8px; padding: 0 16px 16px; animation: zap-entra .3s ease-out; }
+.zap-recado[hidden] { display: none; }
+.zap-recado input, .zap-recado textarea { font: inherit; font-size: .9rem; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text); resize: vertical; }
+.zap-recado input:focus, .zap-recado textarea:focus { outline: 2px solid var(--zap); outline-offset: 1px; }
+.zap-isca { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.zap-recado-enviar { cursor: pointer; font: inherit; font-weight: 700; padding: 11px; border: 0; border-radius: 999px; background: var(--zap); color: #062b16; transition: transform .15s; }
+.zap-recado-enviar:hover { transform: translateY(-2px); }
+.zap-recado-enviar:disabled { opacity: .6; cursor: wait; transform: none; }
