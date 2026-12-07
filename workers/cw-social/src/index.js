@@ -15,7 +15,7 @@
  *   POST   /run                    roda o ciclo agendado agora
  */
 
-import { createClient, createPostContainer, refreshToken } from './instagram.js';
+import { createClient, createPostContainer, refreshToken, isFacebookToken } from './instagram.js';
 import { createStore, validatePost, newPost, isDue, MAX_ATTEMPTS } from './posts.js';
 
 const REFRESH_WHEN_DAYS_LEFT = 15;
@@ -63,6 +63,8 @@ export async function getToken(env, fetchImpl = fetch) {
     state = { token: secret, expiresAt: null, lastAttempt: 0, source };
   }
   const now = Date.now();
+  // Token de usuário do sistema da Meta não expira e não tem renovação.
+  if (isFacebookToken(state.token)) return state.token;
   const needsRefresh = !state.expiresAt || state.expiresAt - now < REFRESH_WHEN_DAYS_LEFT * DAY;
   if (needsRefresh && now - (state.lastAttempt || 0) > DAY) {
     state.lastAttempt = now;
@@ -94,7 +96,7 @@ export async function checkHealth(env, { now = Date.now(), fetchImpl = fetch } =
   if (last?.ok && now - Date.parse(last.checked_at) < DAY) return last;
   let health;
   try {
-    const client = createClient({ token: await getToken(env, fetchImpl), version: env.GRAPH_VERSION, fetchImpl });
+    const client = createClient({ token: await getToken(env, fetchImpl), version: env.GRAPH_VERSION, igUserId: env.IG_USER_ID, fetchImpl });
     const me = await client.me();
     await env.SOCIAL.put('state:ig_user_id', String(me.user_id));
     const token = await env.SOCIAL.get('state:token', 'json');
@@ -126,7 +128,7 @@ export async function runCycle(env, { now = Date.now(), fetchImpl = fetch } = {}
 
   const client = createClient({
     token: await getToken(env, fetchImpl),
-    version: env.GRAPH_VERSION,
+    version: env.GRAPH_VERSION, igUserId: env.IG_USER_ID,
     fetchImpl
   });
   const igId = await getIgId(env, client);
@@ -188,7 +190,7 @@ async function handle(request, env, ctx) {
   const store = createStore(env.SOCIAL);
 
   if (url.pathname === '/account' && method === 'GET') {
-    const client = createClient({ token: await getToken(env), version: env.GRAPH_VERSION });
+    const client = createClient({ token: await getToken(env), version: env.GRAPH_VERSION, igUserId: env.IG_USER_ID });
     return json(await client.me());
   }
 

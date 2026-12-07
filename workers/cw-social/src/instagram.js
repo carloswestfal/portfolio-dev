@@ -1,6 +1,10 @@
 /* Cliente mínimo da API do Instagram (login pelo Instagram), sem dependências. */
 
 const GRAPH = 'https://graph.instagram.com';
+const GRAPH_FB = 'https://graph.facebook.com';
+
+/* Tokens do login do Instagram começam com "IG"; os do login da Meta para empresas, com "EAA". */
+export const isFacebookToken = token => token.startsWith('EAA');
 
 export class InstagramError extends Error {
   constructor(message, details) {
@@ -10,9 +14,11 @@ export class InstagramError extends Error {
   }
 }
 
-export function createClient({ token, version, fetchImpl = fetch }) {
+export function createClient({ token, version, igUserId, fetchImpl = fetch }) {
+  const fb = isFacebookToken(token);
+  const base = fb ? GRAPH_FB : GRAPH;
   async function call(method, path, params = {}) {
-    const url = new URL(`${GRAPH}/${version}/${path}`);
+    const url = new URL(`${base}/${version}/${path}`);
     const init = { method, headers: { Authorization: `Bearer ${token}` } };
     if (method === 'GET') {
       for (const [k, v] of Object.entries(params)) url.searchParams.set(k, String(v));
@@ -29,7 +35,13 @@ export function createClient({ token, version, fetchImpl = fetch }) {
   }
 
   return {
-    me: () => call('GET', 'me', { fields: 'user_id,username,account_type,followers_count,media_count' }),
+    me: async () => {
+      if (!fb) return call('GET', 'me', { fields: 'user_id,username,account_type,followers_count,media_count' });
+      // Com token da Meta, "me" é o usuário do sistema; os dados vêm da conta do Instagram pelo id.
+      if (!igUserId) throw new InstagramError('IG_USER_ID não configurado (necessário com token EAA)');
+      const r = await call('GET', igUserId, { fields: 'id,username,followers_count,media_count' });
+      return { ...r, user_id: r.id, account_type: 'BUSINESS' };
+    },
     createContainer: (igId, params) => call('POST', `${igId}/media`, params),
     containerStatus: id => call('GET', id, { fields: 'status_code,status' }),
     publish: (igId, creationId) => call('POST', `${igId}/media_publish`, { creation_id: creationId }),

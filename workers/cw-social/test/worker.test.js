@@ -176,3 +176,22 @@ test('token colado com espaços e aspas é limpo', async () => {
   const failing = async () => new Response('{}', { status: 400 });
   assert.equal(await getToken(e, failing), 'tok');
 });
+
+test('token EAA usa graph.facebook.com, o id da conta e não renova', async () => {
+  const e = { ...env(), IG_ACCESS_TOKEN: 'EAAteste', IG_USER_ID: '17841409615235967' };
+  const ig = fakeInstagram();
+  const wrapped = async (url, init) => {
+    const u = new URL(url);
+    if (u.hostname === 'graph.facebook.com' && u.pathname.endsWith('/17841409615235967') && u.searchParams.get('fields')?.startsWith('id,'))
+      return new Response(JSON.stringify({ id: '17841409615235967', username: 'carloswestfal.dev' }));
+    return ig.fetchImpl(url, init);
+  };
+  const h = await checkHealth(e, { fetchImpl: wrapped });
+  assert.equal(h.ok, true);
+  assert.equal(h.username, 'carloswestfal.dev');
+  assert.equal(ig.calls.filter(c => c.path === '/refresh_access_token').length, 0);
+  const p = await (await worker.fetch(req('/posts', { method: 'POST', body: post({ status: 'approved' }) }), e)).json();
+  const r = await runCycle(e, { now: Date.parse('2026-12-11T00:00:00Z'), fetchImpl: wrapped });
+  assert.deepEqual(r.published, [p.id]);
+  assert.ok(ig.calls.some(c => c.path === '/v27.0/17841409615235967/media'));
+});

@@ -9,7 +9,9 @@
     { "binding": "SOCIAL", "id": "c2a3b20320194437bd8d9d6f4e831860" }
   ],
   "vars": {
-    "GRAPH_VERSION": "v27.0"
+    "GRAPH_VERSION": "v27.0",
+    // Id da conta @carloswestfal.dev (usado com token da Meta, que começa com EAA).
+    "IG_USER_ID": "17841409615235967"
   },
   "observability": { "enabled": true }
   // Segredos (não ficam no código): IG_ACCESS_TOKEN e ADMIN_TOKEN, via "wrangler secret put".
