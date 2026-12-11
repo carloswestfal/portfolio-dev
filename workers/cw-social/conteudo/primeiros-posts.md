@@ -64,6 +64,8 @@ Nada é publicado sem aprovação. As imagens estão em `imagens/` (JPEG 1080×1
 >
 > Em 2017 quiseram remover o 418 de bibliotecas populares, e a comunidade salvou o código com o movimento "Save 418". Hoje ele é reservado oficialmente.
 >
+> Você conhecia o 418? Qual o código HTTP mais estranho que já te apareceu? 👇
+>
 > #curiosidadedev #http #webdev #backend #devbr
 
 ---
