@@ -102,9 +102,9 @@ const posts = {
     `<div class="num">04</div><h2>Rápida<br><span class="accent">no celular</span>.</h2>
      <p class="lead">A maior parte dos acessos vem do celular. Cada segundo de espera custa clientes.</p>`,
     `<div class="kicker">$ git status</div>
-     <h2>Precisa de uma<br><span class="green">landing page</span>?</h2>
-     <p class="lead">Estou aberto a projetos.<br>Chama no direct ou pelo link da bio.</p>
-     <span class="cta">carloswestfal.dev ↗</span>`
+     <h2>Resumindo<br>o <span class="green">checklist</span>.</h2>
+     <p class="lead">✓ O que você faz, em 5 segundos<br>✓ Um botão principal<br>✓ Prova de verdade<br>✓ Rápida no celular</p>
+     <p class="lead">📌 Salva pra quando for<br>montar a sua.</p>`
   ],
   '03-curiosidade-javascript-10-dias': [
     `<div class="kicker">// curiosidade dev</div>
@@ -174,6 +174,7 @@ const posts = {
   const b = await chromium.launch();
   const page = await b.newPage({ viewport: { width: 1080, height: 1350 } });
   for (const [name, slides] of Object.entries(posts)) {
+    if (process.argv[2] && !name.startsWith(process.argv[2])) continue;
     for (let i = 0; i < slides.length; i++) {
       await page.setContent(frame(name.replace(/^\d+-/, ''), i + 1, slides.length, slides[i], { last: i === slides.length - 1 }), { waitUntil: 'load' });
       await page.evaluate(() => document.fonts.ready);

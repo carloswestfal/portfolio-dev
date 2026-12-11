@@ -26,9 +26,9 @@ Nada é publicado sem aprovação. As imagens estão em `imagens/` (JPEG 1080×1
 >
 > Se você tem um negócio pequeno, esses 4 itens já colocam sua página à frente da maioria.
 >
-> Estou aberto a projetos — chama no direct ou pelo link da bio.
+> 📌 Salva pra consultar quando for montar a sua. Qual desses a sua página ainda não tem? 👇
 >
-> #landingpage #pequenosnegocios #webdesign #marketingdigital #devbr
+> #landingpage #pequenosnegocios #webdesign #frontend #devbr
 
 ---
 
